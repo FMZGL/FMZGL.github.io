@@ -241,11 +241,31 @@
   // 4. Scroll Progress + Active TOC Highlight
   var ticking = false;
 
+  function getScrollContainer() {
+    var docEl = document.documentElement;
+    var body = document.body;
+    if (body && body.scrollHeight > body.clientHeight + 2 && window.getComputedStyle(body).overflowY === 'auto') {
+      return body;
+    }
+    return docEl;
+  }
+
   function updateReadingState() {
     ticking = false;
-    var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 100;
+    var container = getScrollContainer();
+    var isBodyScroll = container === document.body;
+    var scrollTop = isBodyScroll
+      ? container.scrollTop
+      : (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0);
+    var viewportHeight = isBodyScroll ? container.clientHeight : window.innerHeight;
+    var totalScrollable = container.scrollHeight - viewportHeight;
+
+    var pct = 0;
+    if (totalScrollable > 0) {
+      pct = Math.min(100, Math.max(0, Math.round((scrollTop / totalScrollable) * 100)));
+    } else {
+      pct = 100;
+    }
 
     if (progressFill) progressFill.style.width = pct + '%';
     if (tocBar) tocBar.style.width = pct + '%';
@@ -253,7 +273,7 @@
 
     if (headings.length && desktopLinks.length) {
       var activeIndex = 0;
-      var offset = 110;
+      var offset = 120;
       for (var i = 0; i < headings.length; i++) {
         var top = headings[i].el.getBoundingClientRect().top;
         if (top <= offset) {
@@ -261,6 +281,9 @@
         } else {
           break;
         }
+      }
+      if (pct >= 99) {
+        activeIndex = headings.length - 1;
       }
       for (var j = 0; j < desktopLinks.length; j++) {
         desktopLinks[j].classList.toggle('is-active', j === activeIndex);
@@ -294,6 +317,10 @@
 
   if (backTopBtn) {
     backTopBtn.addEventListener('click', function () {
+      var container = getScrollContainer();
+      if (container === document.body && container.scrollTo) {
+        container.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
@@ -312,5 +339,7 @@
   updateReadingState();
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  document.body.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('load', updateReadingState);
 })();

@@ -47,6 +47,15 @@ html[data-theme="dark"] {
   --pr-code-inline-ink: #93c5fd;
 }
 
+/* Restore natural document scrolling on post pages (overrides legacy Yilia height:100% scroll trap) */
+html,
+body#container {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
 /* Slim Top Reading Progress Bar right under fixed 50px top nav */
 .pr-progress-track {
   position: fixed;
