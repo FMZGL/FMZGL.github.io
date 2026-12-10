@@ -413,34 +413,3 @@ html[data-theme="dark"] .left-col .plan-list li {
   color: #e2e8f0;
   border-color: #4a5568;
 }
-
-html[data-theme="dark"] .poem-container,
-html[data-theme="dark"] .poems-index-container {
-  background: #2d3748;
-  border-color: #4a5568;
-  color: #e2e8f0;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-}
-
-html[data-theme="dark"] .poem-list-item a {
-  color: #e2e8f0;
-}
-
-html[data-theme="dark"] .poem-list-item a:hover {
-  color: #63b3ed;
-  border-right-color: #4a5568;
-}
-
-html[data-theme="dark"] .poem-meta,
-html[data-theme="dark"] .poem-list-author {
-  color: #a0aec0;
-}
-
-html[data-theme="dark"] .poem-header {
-  border-left-color: #4a5568;
-}
-
-html[data-theme="dark"] .poem-content h3 {
-  border-bottom-color: #4a5568;
-}/ *   N E W   F R O N T E N D   D E S I G N   C S S   * /  
- 
