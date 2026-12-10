@@ -28,6 +28,13 @@
   <link rel="stylesheet" type="text/css" href="/./main.266c1c.css">
   <link rel="stylesheet" href="/./custom-beauty.css?v=20260307e">
   <link rel="stylesheet" href="/./frontend-redesign.css?v=home_20261102">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/post-reading.css?v=20261210">
+  
   <script>
     (function() {
       var savedTheme = localStorage.getItem('theme');
@@ -87,27 +94,65 @@ var _hmt = _hmt || [];
     
     <div class="academic-main full-width">
       <div class="academic-content">
-        <article id="post-MCP协议技术解析和开发指南" class="article article-type-post " itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
         
-  
-    <h1 class="article-title" itemprop="name">
-      MCP协议技术解析和开发指南
-    </h1>
-  
 
-        
-        <a href="/2026/11/28/MCP%E5%8D%8F%E8%AE%AE%E6%8A%80%E6%9C%AF%E8%A7%A3%E6%9E%90%E5%92%8C%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97/" class="archive-article-date">
-  	<time datetime="2026-11-28T05:34:24.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-11-28</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry " itemprop="articleBody" >
+<!-- Slim Top Reading Progress Bar -->
+<div class="pr-progress-track" aria-hidden="true">
+  <div class="pr-progress-fill" id="pr-progress-fill"></div>
+</div>
+
+<div class="pr-shell pr-no-toc" id="pr-shell">
+  <article
+    id="post-MCP协议技术解析和开发指南"
+    class="pr-article"
+    itemscope
+    itemprop="blogPost"
+  >
+    <!-- Top Breadcrumb & Tag Pills -->
+    <div class="pr-topbar">
+      <a class="pr-back-pill" href="/blog/#tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B">
+        <span aria-hidden="true">&larr;</span>
+        <span>返回「大模型」专题</span>
+      </a>
       
-        <h1 id="Model-Context-Protocol-MCP-技术解析与开发指南"><a href="#Model-Context-Protocol-MCP-技术解析与开发指南" class="headerlink" title="Model Context Protocol (MCP) 技术解析与开发指南"></a>Model Context Protocol (MCP) 技术解析与开发指南</h1><p><strong>Model Context Protocol (MCP，模型上下文协议)</strong> 是由 Anthropic 于 2024 年底开源推出的一套标准化开放协议。它旨在为大型语言模型（LLM）与外部数据源、工具及服务之间建立统一、安全、双向的通信桥梁。</p>
+        <div class="pr-tag-pills">
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B">
+              # 大模型
+            </a>
+          
+        </div>
+      
+    </div>
+
+    <!-- Article Header -->
+    <header class="pr-header">
+      <h1 class="pr-title" itemprop="headline">MCP协议技术解析和开发指南</h1>
+      <div class="pr-meta">
+        
+          <time class="pr-meta-date" datetime="2026-11-28T05:34:24.000Z" itemprop="datePublished">
+            2026-11-28
+          </time>
+          <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        
+        <span>约 1,456 字</span>
+        <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        <span>预计阅读 4 分钟</span>
+      </div>
+    </header>
+
+    <!-- Mobile Collapsible TOC (auto-shown via JS when headings exist on narrow viewports) -->
+    <details class="pr-mobile-toc" id="pr-mobile-toc" hidden>
+      <summary class="pr-mobile-toc-summary">
+        <span>目录大纲</span>
+        <span class="pr-mobile-toc-chevron" aria-hidden="true">展开 &darr;</span>
+      </summary>
+      <nav class="pr-mobile-toc-nav" id="pr-mobile-toc-nav" aria-label="文章目录"></nav>
+    </details>
+
+    <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
+    <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
+      <h1 id="Model-Context-Protocol-MCP-技术解析与开发指南"><a href="#Model-Context-Protocol-MCP-技术解析与开发指南" class="headerlink" title="Model Context Protocol (MCP) 技术解析与开发指南"></a>Model Context Protocol (MCP) 技术解析与开发指南</h1><p><strong>Model Context Protocol (MCP，模型上下文协议)</strong> 是由 Anthropic 于 2024 年底开源推出的一套标准化开放协议。它旨在为大型语言模型（LLM）与外部数据源、工具及服务之间建立统一、安全、双向的通信桥梁。</p>
 <p>在业界，MCP 常被形象地比喻为 <strong>“AI 时代的 USB-C 接口”</strong>——只要遵循同一套规范，任何 AI 应用（Host&#x2F;Client）都可以即插即用地连接任何外部工具或数据源（Server），彻底摆脱过去“每个模型 + 每个工具都要单独写一套胶水代码”的碎片化困境。</p>
 <hr>
 <h2 id="1-为什么需要-MCP？（核心痛点）"><a href="#1-为什么需要-MCP？（核心痛点）" class="headerlink" title="1. 为什么需要 MCP？（核心痛点）"></a>1. 为什么需要 MCP？（核心痛点）</h2><p>在 MCP 出现之前，将 LLM 接入外部系统（如本地文件系统、PostgreSQL 数据库、GitHub、Notion 或自定义业务 API）面临典型的 <strong>$M \times N$ 集成难题</strong>：</p>
@@ -187,133 +232,68 @@ var _hmt = _hmt || [];
 <li><strong>MCP 是系统层面的通信协议：</strong> 它在 Function Calling 之上构建了完整的工程基础设施——包括工具的动态发现（Dynamic Discovery）、长连接状态维护、跨进程&#x2F;跨网络传输、安全权限边界以及资源&#x2F;提示词的统一管理。</li>
 </ul>
 
-      
-
-      
     </div>
-    <div class="article-info article-info-index">
-      
+
+    <!-- Article Footer Actions -->
+    <footer class="pr-footer-bar">
+      <div class="pr-footer-tags">
         
-        
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">大模型</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-        
-
-      
-
-      
-        
-<div class="share-btn share-icons tooltip-left">
-  <div class="tooltip tooltip-east">
-    <span class="tooltip-item">
-      <a href="javascript:;" class="share-sns share-outer">
-        <i class="icon icon-share"></i>
-      </a>
-    </span>
-    <span class="tooltip-content">
-      <div class="share-wrap">
-        <div class="share-icons">
-          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
-            <i class="icon icon-weibo"></i>
-          </a>
-          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
-            <i class="icon icon-weixin"></i>
-          </a>
-          <a class="qq share-sns" href="javascript:;" data-type="qq">
-            <i class="icon icon-qq"></i>
-          </a>
-          <a class="douban share-sns" href="javascript:;" data-type="douban">
-            <i class="icon icon-douban"></i>
-          </a>
-          <a class="qzone share-sns" href="javascript:;" data-type="qzone">
-            <i class="icon icon-qzone"></i>
-          </a>
-          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
-            <i class="icon icon-facebook"></i>
-          </a>
-          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
-            <i class="icon icon-twitter"></i>
-          </a>
-          <a class="google share-sns" href="javascript:;" data-type="google">
-            <i class="icon icon-google"></i>
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
-
-<div class="page-modal wx-share js-wx-box">
-    <a class="close js-modal-close" href="javascript:;"><i class="icon icon-close"></i></a>
-    <p>扫一扫，分享到微信</p>
-    <div class="wx-qrcode">
-      <img src="http://s.jiathis.com/qrcode.php?url=http://example.com/2026/11/28/MCP%E5%8D%8F%E8%AE%AE%E6%8A%80%E6%9C%AF%E8%A7%A3%E6%9E%90%E5%92%8C%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97/" alt="微信分享二维码">
-    </div>
-</div>
-
-<div class="mask js-mask"></div>
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-  
-<nav id="article-nav">
-  
-    <a href="/2026/12/01/%E9%A1%B9%E7%9B%AE-%E6%B5%8B%E8%AF%95%E6%96%B9%E5%BC%8F/" id="article-nav-newer" class="article-nav-link-wrap">
-      <i class="icon-circle-left"></i>
-      <div class="article-nav-title">
-        
-          项目-测试方式
-        
-      </div>
-    </a>
-  
-  
-    <a href="/2026/11/27/mihomo%E5%86%85%E6%A0%B8%E4%BB%A3%E7%90%86%E8%BD%AF%E4%BB%B6%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B/" id="article-nav-older" class="article-nav-link-wrap">
-      <div class="article-nav-title">VPS与mihomo内核的代理软件原理对比分析</div>
-      <i class="icon-circle-right"></i>
-    </a>
-  
-</nav>
-
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B">
+              # 大模型
             </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
+          
+        
+      </div>
+      <div class="pr-footer-actions">
+        <button type="button" class="pr-action-btn" id="pr-copy-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-pr-copy-label>复制文章链接</span>
+        </button>
+        <button type="button" class="pr-action-btn" id="pr-back-top">
+          <span>返回顶部 &uarr;</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modern Prev / Next Cards -->
+    
+      <nav class="pr-post-nav" aria-label="相邻文章导航">
+        
+          <a class="pr-nav-card pr-nav-prev" href="/2026/12/01/%E9%A1%B9%E7%9B%AE-%E6%B5%8B%E8%AF%95%E6%96%B9%E5%BC%8F/">
+            <span class="pr-nav-label">&larr; 上一篇</span>
+            <span class="pr-nav-title">项目-测试方式</span>
+          </a>
+        
+        
+          <a class="pr-nav-card pr-nav-next" href="/2026/11/27/mihomo%E5%86%85%E6%A0%B8%E4%BB%A3%E7%90%86%E8%BD%AF%E4%BB%B6%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B/">
+            <span class="pr-nav-label">下一篇 &rarr;</span>
+            <span class="pr-nav-title">VPS与mihomo内核的代理软件原理对比分析</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  <!-- Desktop Sticky TOC Sidebar (auto-populated via JS; hidden if no H2/H3 headings) -->
+  <aside class="pr-toc-aside" id="pr-toc-aside" aria-label="文章目录" hidden>
+    <div class="pr-toc-sticky">
+      <div class="pr-toc-heading">目录大纲</div>
+      <nav class="pr-toc-nav" id="pr-toc-nav"></nav>
+      <div class="pr-toc-progress">
+        <div class="pr-toc-progress-label" id="pr-toc-percent">已阅读 0%</div>
+        <div class="pr-toc-progress-track">
+          <div class="pr-toc-progress-fill" id="pr-toc-bar"></div>
         </div>
-        
-        
+      </div>
     </div>
-</aside>
+  </aside>
+</div>
 
-
-
-  
-  
-  
-
-  
-
-  
-
+<script defer src="/post-reading.js?v=20261210"></script>
 
       </div>
       
@@ -377,6 +357,10 @@ var _hmt = _hmt || [];
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">北邮网安</a>
               </li>
              
@@ -386,10 +370,6 @@ var _hmt = _hmt || [];
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">JAVA</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
               </li>
              
               <li class="article-tag-list-item">

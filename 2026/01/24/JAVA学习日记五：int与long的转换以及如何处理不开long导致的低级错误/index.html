@@ -28,6 +28,13 @@
   <link rel="stylesheet" type="text/css" href="/./main.266c1c.css">
   <link rel="stylesheet" href="/./custom-beauty.css?v=20260307e">
   <link rel="stylesheet" href="/./frontend-redesign.css?v=home_20261102">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/post-reading.css?v=20261210">
+  
   <script>
     (function() {
       var savedTheme = localStorage.getItem('theme');
@@ -87,27 +94,65 @@ var _hmt = _hmt || [];
     
     <div class="academic-main full-width">
       <div class="academic-content">
-        <article id="post-JAVA学习日记五：int与long的转换以及如何处理不开long导致的低级错误" class="article article-type-post " itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
         
-  
-    <h1 class="article-title" itemprop="name">
-      JAVA学习日记五：int与long的转换以及如何处理不开long导致的低级错误
-    </h1>
-  
 
-        
-        <a href="/2026/01/24/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E4%BA%94%EF%BC%9Aint%E4%B8%8Elong%E7%9A%84%E8%BD%AC%E6%8D%A2%E4%BB%A5%E5%8F%8A%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E4%B8%8D%E5%BC%80long%E5%AF%BC%E8%87%B4%E7%9A%84%E4%BD%8E%E7%BA%A7%E9%94%99%E8%AF%AF/" class="archive-article-date">
-  	<time datetime="2026-01-24T06:58:52.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-01-24</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry " itemprop="articleBody" >
+<!-- Slim Top Reading Progress Bar -->
+<div class="pr-progress-track" aria-hidden="true">
+  <div class="pr-progress-fill" id="pr-progress-fill"></div>
+</div>
+
+<div class="pr-shell pr-no-toc" id="pr-shell">
+  <article
+    id="post-JAVA学习日记五：int与long的转换以及如何处理不开long导致的低级错误"
+    class="pr-article"
+    itemscope
+    itemprop="blogPost"
+  >
+    <!-- Top Breadcrumb & Tag Pills -->
+    <div class="pr-topbar">
+      <a class="pr-back-pill" href="/blog/#tag=JAVA">
+        <span aria-hidden="true">&larr;</span>
+        <span>返回「JAVA」专题</span>
+      </a>
       
-        <p>在 Java 中，<code>long</code>（64 位）和 <code>int</code>（32 位）的转换分为<strong>自动转换</strong>和<strong>强制转换</strong>两种情况，核心是处理数据范围的差异。</p>
+        <div class="pr-tag-pills">
+          
+            <a class="pr-tag-pill" href="/blog/#tag=JAVA">
+              # JAVA
+            </a>
+          
+        </div>
+      
+    </div>
+
+    <!-- Article Header -->
+    <header class="pr-header">
+      <h1 class="pr-title" itemprop="headline">JAVA学习日记五：int与long的转换以及如何处理不开long导致的低级错误</h1>
+      <div class="pr-meta">
+        
+          <time class="pr-meta-date" datetime="2026-01-24T06:58:52.000Z" itemprop="datePublished">
+            2026-01-24
+          </time>
+          <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        
+        <span>约 501 字</span>
+        <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        <span>预计阅读 1 分钟</span>
+      </div>
+    </header>
+
+    <!-- Mobile Collapsible TOC (auto-shown via JS when headings exist on narrow viewports) -->
+    <details class="pr-mobile-toc" id="pr-mobile-toc" hidden>
+      <summary class="pr-mobile-toc-summary">
+        <span>目录大纲</span>
+        <span class="pr-mobile-toc-chevron" aria-hidden="true">展开 &darr;</span>
+      </summary>
+      <nav class="pr-mobile-toc-nav" id="pr-mobile-toc-nav" aria-label="文章目录"></nav>
+    </details>
+
+    <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
+    <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
+      <p>在 Java 中，<code>long</code>（64 位）和 <code>int</code>（32 位）的转换分为<strong>自动转换</strong>和<strong>强制转换</strong>两种情况，核心是处理数据范围的差异。</p>
 <hr>
 <h3 id="1-自动转换：int-→-long（安全）"><a href="#1-自动转换：int-→-long（安全）" class="headerlink" title="1. 自动转换：int → long（安全）"></a>1. 自动转换：int → long（安全）</h3><ul>
 <li><strong>规则</strong>：当 <code>int</code> 类型的值赋值给 <code>long</code> 变量时，Java 会自动完成转换，因为 <code>long</code> 能容纳 <code>int</code> 的所有值（<code>long</code> 范围是 <code>-9e18 ~ 9e18</code>，<code>int</code> 范围是 <code>-2e9 ~ 2e9</code>），不会丢失数据。</li>
@@ -152,133 +197,68 @@ var _hmt = _hmt || [];
 </tbody></table>
 <h2 id="如何处理不开long导致的低级错误"><a href="#如何处理不开long导致的低级错误" class="headerlink" title="如何处理不开long导致的低级错误"></a>如何处理不开long导致的低级错误</h2><p><strong>竞赛最优选择</strong>：直接全量用<code>long</code>，记住 “数组长度转 int、字面量加 L” 两个细节，既能避免溢出，又不用额外封装，是最高效的方式。</p>
 
-      
-
-      
     </div>
-    <div class="article-info article-info-index">
-      
+
+    <!-- Article Footer Actions -->
+    <footer class="pr-footer-bar">
+      <div class="pr-footer-tags">
         
-        
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">JAVA</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-        
-
-      
-
-      
-        
-<div class="share-btn share-icons tooltip-left">
-  <div class="tooltip tooltip-east">
-    <span class="tooltip-item">
-      <a href="javascript:;" class="share-sns share-outer">
-        <i class="icon icon-share"></i>
-      </a>
-    </span>
-    <span class="tooltip-content">
-      <div class="share-wrap">
-        <div class="share-icons">
-          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
-            <i class="icon icon-weibo"></i>
-          </a>
-          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
-            <i class="icon icon-weixin"></i>
-          </a>
-          <a class="qq share-sns" href="javascript:;" data-type="qq">
-            <i class="icon icon-qq"></i>
-          </a>
-          <a class="douban share-sns" href="javascript:;" data-type="douban">
-            <i class="icon icon-douban"></i>
-          </a>
-          <a class="qzone share-sns" href="javascript:;" data-type="qzone">
-            <i class="icon icon-qzone"></i>
-          </a>
-          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
-            <i class="icon icon-facebook"></i>
-          </a>
-          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
-            <i class="icon icon-twitter"></i>
-          </a>
-          <a class="google share-sns" href="javascript:;" data-type="google">
-            <i class="icon icon-google"></i>
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
-
-<div class="page-modal wx-share js-wx-box">
-    <a class="close js-modal-close" href="javascript:;"><i class="icon icon-close"></i></a>
-    <p>扫一扫，分享到微信</p>
-    <div class="wx-qrcode">
-      <img src="http://s.jiathis.com/qrcode.php?url=http://example.com/2026/01/24/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E4%BA%94%EF%BC%9Aint%E4%B8%8Elong%E7%9A%84%E8%BD%AC%E6%8D%A2%E4%BB%A5%E5%8F%8A%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E4%B8%8D%E5%BC%80long%E5%AF%BC%E8%87%B4%E7%9A%84%E4%BD%8E%E7%BA%A7%E9%94%99%E8%AF%AF/" alt="微信分享二维码">
-    </div>
-</div>
-
-<div class="mask js-mask"></div>
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-  
-<nav id="article-nav">
-  
-    <a href="/2026/01/29/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E5%85%AD%EF%BC%9AScanner%E4%BB%A5%E5%8F%8A%E6%95%B0%E5%80%BC%E6%B7%B7%E5%90%88%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2/" id="article-nav-newer" class="article-nav-link-wrap">
-      <i class="icon-circle-left"></i>
-      <div class="article-nav-title">
-        
-          JAVA学习日记六：Scanner以及数值混合类型转换
-        
-      </div>
-    </a>
-  
-  
-    <a href="/2026/01/22/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E5%9B%9B%EF%BC%9A%E7%BB%A7%E6%89%BFCompareable%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%AE%9A%E4%B9%89%E6%AF%94%E8%BE%83%E6%96%B9%E5%BC%8F/" id="article-nav-older" class="article-nav-link-wrap">
-      <div class="article-nav-title">JAVA学习日记四：继承Compareable接口自定义比较方式</div>
-      <i class="icon-circle-right"></i>
-    </a>
-  
-</nav>
-
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
+          
+            <a class="pr-tag-pill" href="/blog/#tag=JAVA">
+              # JAVA
             </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
+          
+        
+      </div>
+      <div class="pr-footer-actions">
+        <button type="button" class="pr-action-btn" id="pr-copy-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-pr-copy-label>复制文章链接</span>
+        </button>
+        <button type="button" class="pr-action-btn" id="pr-back-top">
+          <span>返回顶部 &uarr;</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modern Prev / Next Cards -->
+    
+      <nav class="pr-post-nav" aria-label="相邻文章导航">
+        
+          <a class="pr-nav-card pr-nav-prev" href="/2026/01/29/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E5%85%AD%EF%BC%9AScanner%E4%BB%A5%E5%8F%8A%E6%95%B0%E5%80%BC%E6%B7%B7%E5%90%88%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2/">
+            <span class="pr-nav-label">&larr; 上一篇</span>
+            <span class="pr-nav-title">JAVA学习日记六：Scanner以及数值混合类型转换</span>
+          </a>
+        
+        
+          <a class="pr-nav-card pr-nav-next" href="/2026/01/22/JAVA%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E5%9B%9B%EF%BC%9A%E7%BB%A7%E6%89%BFCompareable%E6%8E%A5%E5%8F%A3%E8%87%AA%E5%AE%9A%E4%B9%89%E6%AF%94%E8%BE%83%E6%96%B9%E5%BC%8F/">
+            <span class="pr-nav-label">下一篇 &rarr;</span>
+            <span class="pr-nav-title">JAVA学习日记四：继承Compareable接口自定义比较方式</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  <!-- Desktop Sticky TOC Sidebar (auto-populated via JS; hidden if no H2/H3 headings) -->
+  <aside class="pr-toc-aside" id="pr-toc-aside" aria-label="文章目录" hidden>
+    <div class="pr-toc-sticky">
+      <div class="pr-toc-heading">目录大纲</div>
+      <nav class="pr-toc-nav" id="pr-toc-nav"></nav>
+      <div class="pr-toc-progress">
+        <div class="pr-toc-progress-label" id="pr-toc-percent">已阅读 0%</div>
+        <div class="pr-toc-progress-track">
+          <div class="pr-toc-progress-fill" id="pr-toc-bar"></div>
         </div>
-        
-        
+      </div>
     </div>
-</aside>
+  </aside>
+</div>
 
-
-
-  
-  
-  
-
-  
-
-  
-
+<script defer src="/post-reading.js?v=20261210"></script>
 
       </div>
       
@@ -342,6 +322,10 @@ var _hmt = _hmt || [];
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">北邮网安</a>
               </li>
              
@@ -351,10 +335,6 @@ var _hmt = _hmt || [];
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">JAVA</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
               </li>
              
               <li class="article-tag-list-item">

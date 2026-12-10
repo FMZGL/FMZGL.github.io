@@ -28,6 +28,13 @@
   <link rel="stylesheet" type="text/css" href="/./main.266c1c.css">
   <link rel="stylesheet" href="/./custom-beauty.css?v=20260307e">
   <link rel="stylesheet" href="/./frontend-redesign.css?v=home_20261102">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/post-reading.css?v=20261210">
+  
   <script>
     (function() {
       var savedTheme = localStorage.getItem('theme');
@@ -87,27 +94,65 @@ var _hmt = _hmt || [];
     
     <div class="academic-main full-width">
       <div class="academic-content">
-        <article id="post-算法与数据结构模板与经典例题二：数学" class="article article-type-post " itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
         
-  
-    <h1 class="article-title" itemprop="name">
-      算法与数据结构模板与经典例题二：数学
-    </h1>
-  
 
-        
-        <a href="/2026/03/30/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%8F%E5%85%B8%E4%BE%8B%E9%A2%98%E4%BA%8C%EF%BC%9A%E6%95%B0%E5%AD%A6/" class="archive-article-date">
-  	<time datetime="2026-03-30T15:21:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-03-30</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry " itemprop="articleBody" >
+<!-- Slim Top Reading Progress Bar -->
+<div class="pr-progress-track" aria-hidden="true">
+  <div class="pr-progress-fill" id="pr-progress-fill"></div>
+</div>
+
+<div class="pr-shell pr-no-toc" id="pr-shell">
+  <article
+    id="post-算法与数据结构模板与经典例题二：数学"
+    class="pr-article"
+    itemscope
+    itemprop="blogPost"
+  >
+    <!-- Top Breadcrumb & Tag Pills -->
+    <div class="pr-topbar">
+      <a class="pr-back-pill" href="/blog/#tag=%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">
+        <span aria-hidden="true">&larr;</span>
+        <span>返回「算法与数据结构」专题</span>
+      </a>
       
-        <h3 id="一、费马小定理加快速幂"><a href="#一、费马小定理加快速幂" class="headerlink" title="一、费马小定理加快速幂"></a>一、费马小定理加快速幂</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">费马小定理加快速幂</span><br><span class="line">// int fact[200005];</span><br><span class="line">// 这里的初始化不要漏掉fact[0]=fact[1]=1;</span><br><span class="line">// int pw(int a, int b) &#123;</span><br><span class="line">//     int r = 1;</span><br><span class="line">//     while (b &gt; 0) &#123;</span><br><span class="line">//         if (b &amp; 1) r = (r * a) % MOD;</span><br><span class="line">//         b /= 2;</span><br><span class="line">//         a = (a * a) % MOD;</span><br><span class="line">//     &#125;</span><br><span class="line">//     return r;</span><br><span class="line">// &#125;</span><br><span class="line">// int C(int n, int k) &#123;</span><br><span class="line">//     if (n &lt; k) return 0LL;</span><br><span class="line">//     return (fact[n] * pw((fact[n - k] * fact[k]) % MOD, MOD - 2)) % MOD;</span><br><span class="line">// &#125;</span><br></pre></td></tr></table></figure>
+        <div class="pr-tag-pills">
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">
+              # 算法与数据结构
+            </a>
+          
+        </div>
+      
+    </div>
+
+    <!-- Article Header -->
+    <header class="pr-header">
+      <h1 class="pr-title" itemprop="headline">算法与数据结构模板与经典例题二：数学</h1>
+      <div class="pr-meta">
+        
+          <time class="pr-meta-date" datetime="2026-03-30T15:21:00.000Z" itemprop="datePublished">
+            2026-03-30
+          </time>
+          <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        
+        <span>约 643 字</span>
+        <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        <span>预计阅读 2 分钟</span>
+      </div>
+    </header>
+
+    <!-- Mobile Collapsible TOC (auto-shown via JS when headings exist on narrow viewports) -->
+    <details class="pr-mobile-toc" id="pr-mobile-toc" hidden>
+      <summary class="pr-mobile-toc-summary">
+        <span>目录大纲</span>
+        <span class="pr-mobile-toc-chevron" aria-hidden="true">展开 &darr;</span>
+      </summary>
+      <nav class="pr-mobile-toc-nav" id="pr-mobile-toc-nav" aria-label="文章目录"></nav>
+    </details>
+
+    <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
+    <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
+      <h3 id="一、费马小定理加快速幂"><a href="#一、费马小定理加快速幂" class="headerlink" title="一、费马小定理加快速幂"></a>一、费马小定理加快速幂</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">费马小定理加快速幂</span><br><span class="line">// int fact[200005];</span><br><span class="line">// 这里的初始化不要漏掉fact[0]=fact[1]=1;</span><br><span class="line">// int pw(int a, int b) &#123;</span><br><span class="line">//     int r = 1;</span><br><span class="line">//     while (b &gt; 0) &#123;</span><br><span class="line">//         if (b &amp; 1) r = (r * a) % MOD;</span><br><span class="line">//         b /= 2;</span><br><span class="line">//         a = (a * a) % MOD;</span><br><span class="line">//     &#125;</span><br><span class="line">//     return r;</span><br><span class="line">// &#125;</span><br><span class="line">// int C(int n, int k) &#123;</span><br><span class="line">//     if (n &lt; k) return 0LL;</span><br><span class="line">//     return (fact[n] * pw((fact[n - k] * fact[k]) % MOD, MOD - 2)) % MOD;</span><br><span class="line">// &#125;</span><br></pre></td></tr></table></figure>
 
 <h3 id="二、求组合数"><a href="#二、求组合数" class="headerlink" title="二、求组合数"></a>二、求组合数</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">//求组合数//速度更快</span><br><span class="line">    int m = 5; // 元素总数</span><br><span class="line">    int k = 2; // 要选择的元素数</span><br><span class="line"></span><br><span class="line">    // 枚举所有可能的组合</span><br><span class="line">    for (int mask = 0; mask &lt; (1 &lt;&lt; m); ++mask) &#123;</span><br><span class="line">        // 只处理恰好有k个元素被选中的情况</span><br><span class="line">        if (__builtin_popcount(mask) != k) continue;</span><br><span class="line">        </span><br><span class="line">        // 输出当前组合中被选中的元素索引</span><br><span class="line">        cout &lt;&lt; &quot;选中的元素: &quot;;</span><br><span class="line">        for (int i = 0; i &lt; m; ++i) &#123;</span><br><span class="line">            // 判断第i个元素是否被选中</span><br><span class="line">            if (mask &amp; (1 &lt;&lt; i)) &#123;</span><br><span class="line">                cout &lt;&lt; i &lt;&lt; &quot; &quot;;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        cout &lt;&lt; endl;</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
 
@@ -118,133 +163,68 @@ var _hmt = _hmt || [];
 <h3 id="五、筛法"><a href="#五、筛法" class="headerlink" title="五、筛法"></a>五、筛法</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">// 函数的作用有两条，一是判断1到MAX中谁是素数，二是将素数依次放到数组prime中。</span><br><span class="line">// int isprime[200007],prime[200007];</span><br><span class="line">// int num=0;</span><br><span class="line">// void getprime()&#123;</span><br><span class="line">//     //cout&lt;&lt;num&lt;&lt;endl;</span><br><span class="line">//     for(int i=0;i&lt;=200005;i++)&#123;</span><br><span class="line">//         isprime[i]=1;</span><br><span class="line">//     &#125;</span><br><span class="line">//     isprime[0]=isprime[1]=0;</span><br><span class="line">//     for(int i=2;i&lt;=200005;i++)&#123;</span><br><span class="line">//         if(isprime[i]==1)prime[num++]=i;</span><br><span class="line">//         for(int j=0;j&lt;num&amp;&amp;i*prime[j]&lt;=200005;j++)&#123;</span><br><span class="line">//             isprime[i*prime[j]]=0;</span><br><span class="line">//             if(i%prime[j]==0)break;</span><br><span class="line">//         &#125;</span><br><span class="line">//     &#125;</span><br><span class="line">// &#125;</span><br></pre></td></tr></table></figure>
 
 
-      
-
-      
     </div>
-    <div class="article-info article-info-index">
-      
+
+    <!-- Article Footer Actions -->
+    <footer class="pr-footer-bar">
+      <div class="pr-footer-tags">
         
-        
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">算法与数据结构</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-        
-
-      
-
-      
-        
-<div class="share-btn share-icons tooltip-left">
-  <div class="tooltip tooltip-east">
-    <span class="tooltip-item">
-      <a href="javascript:;" class="share-sns share-outer">
-        <i class="icon icon-share"></i>
-      </a>
-    </span>
-    <span class="tooltip-content">
-      <div class="share-wrap">
-        <div class="share-icons">
-          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
-            <i class="icon icon-weibo"></i>
-          </a>
-          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
-            <i class="icon icon-weixin"></i>
-          </a>
-          <a class="qq share-sns" href="javascript:;" data-type="qq">
-            <i class="icon icon-qq"></i>
-          </a>
-          <a class="douban share-sns" href="javascript:;" data-type="douban">
-            <i class="icon icon-douban"></i>
-          </a>
-          <a class="qzone share-sns" href="javascript:;" data-type="qzone">
-            <i class="icon icon-qzone"></i>
-          </a>
-          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
-            <i class="icon icon-facebook"></i>
-          </a>
-          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
-            <i class="icon icon-twitter"></i>
-          </a>
-          <a class="google share-sns" href="javascript:;" data-type="google">
-            <i class="icon icon-google"></i>
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
-
-<div class="page-modal wx-share js-wx-box">
-    <a class="close js-modal-close" href="javascript:;"><i class="icon icon-close"></i></a>
-    <p>扫一扫，分享到微信</p>
-    <div class="wx-qrcode">
-      <img src="http://s.jiathis.com/qrcode.php?url=http://example.com/2026/03/30/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%8F%E5%85%B8%E4%BE%8B%E9%A2%98%E4%BA%8C%EF%BC%9A%E6%95%B0%E5%AD%A6/" alt="微信分享二维码">
-    </div>
-</div>
-
-<div class="mask js-mask"></div>
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-  
-<nav id="article-nav">
-  
-    <a href="/2026/04/03/Python%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E4%B8%80%EF%BC%9Aprint%E6%A0%B8%E5%BF%83%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99/" id="article-nav-newer" class="article-nav-link-wrap">
-      <i class="icon-circle-left"></i>
-      <div class="article-nav-title">
-        
-          Python学习日记一：print核心使用规则
-        
-      </div>
-    </a>
-  
-  
-    <a href="/2026/03/29/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%8F%E5%85%B8%E4%BE%8B%E9%A2%98%E4%B8%80%EF%BC%9A%E5%B9%B6%E6%9F%A5%E9%9B%86/" id="article-nav-older" class="article-nav-link-wrap">
-      <div class="article-nav-title">算法与数据结构模板与经典例题一：并查集</div>
-      <i class="icon-circle-right"></i>
-    </a>
-  
-</nav>
-
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">
+              # 算法与数据结构
             </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
+          
+        
+      </div>
+      <div class="pr-footer-actions">
+        <button type="button" class="pr-action-btn" id="pr-copy-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-pr-copy-label>复制文章链接</span>
+        </button>
+        <button type="button" class="pr-action-btn" id="pr-back-top">
+          <span>返回顶部 &uarr;</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modern Prev / Next Cards -->
+    
+      <nav class="pr-post-nav" aria-label="相邻文章导航">
+        
+          <a class="pr-nav-card pr-nav-prev" href="/2026/04/03/Python%E5%AD%A6%E4%B9%A0%E6%97%A5%E8%AE%B0%E4%B8%80%EF%BC%9Aprint%E6%A0%B8%E5%BF%83%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99/">
+            <span class="pr-nav-label">&larr; 上一篇</span>
+            <span class="pr-nav-title">Python学习日记一：print核心使用规则</span>
+          </a>
+        
+        
+          <a class="pr-nav-card pr-nav-next" href="/2026/03/29/%E7%AE%97%E6%B3%95%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E6%A8%A1%E6%9D%BF%E4%B8%8E%E7%BB%8F%E5%85%B8%E4%BE%8B%E9%A2%98%E4%B8%80%EF%BC%9A%E5%B9%B6%E6%9F%A5%E9%9B%86/">
+            <span class="pr-nav-label">下一篇 &rarr;</span>
+            <span class="pr-nav-title">算法与数据结构模板与经典例题一：并查集</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  <!-- Desktop Sticky TOC Sidebar (auto-populated via JS; hidden if no H2/H3 headings) -->
+  <aside class="pr-toc-aside" id="pr-toc-aside" aria-label="文章目录" hidden>
+    <div class="pr-toc-sticky">
+      <div class="pr-toc-heading">目录大纲</div>
+      <nav class="pr-toc-nav" id="pr-toc-nav"></nav>
+      <div class="pr-toc-progress">
+        <div class="pr-toc-progress-label" id="pr-toc-percent">已阅读 0%</div>
+        <div class="pr-toc-progress-track">
+          <div class="pr-toc-progress-fill" id="pr-toc-bar"></div>
         </div>
-        
-        
+      </div>
     </div>
-</aside>
+  </aside>
+</div>
 
-
-
-  
-  
-  
-
-  
-
-  
-
+<script defer src="/post-reading.js?v=20261210"></script>
 
       </div>
       
@@ -308,6 +288,10 @@ var _hmt = _hmt || [];
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">北邮网安</a>
               </li>
              
@@ -317,10 +301,6 @@ var _hmt = _hmt || [];
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">JAVA</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
               </li>
              
               <li class="article-tag-list-item">

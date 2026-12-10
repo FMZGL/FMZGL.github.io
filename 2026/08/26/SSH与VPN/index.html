@@ -28,6 +28,13 @@
   <link rel="stylesheet" type="text/css" href="/./main.266c1c.css">
   <link rel="stylesheet" href="/./custom-beauty.css?v=20260307e">
   <link rel="stylesheet" href="/./frontend-redesign.css?v=home_20261102">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/post-reading.css?v=20261210">
+  
   <script>
     (function() {
       var savedTheme = localStorage.getItem('theme');
@@ -87,27 +94,65 @@ var _hmt = _hmt || [];
     
     <div class="academic-main full-width">
       <div class="academic-content">
-        <article id="post-SSH与VPN" class="article article-type-post " itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
         
-  
-    <h1 class="article-title" itemprop="name">
-      SSH与VPN
-    </h1>
-  
 
-        
-        <a href="/2026/08/26/SSH%E4%B8%8EVPN/" class="archive-article-date">
-  	<time datetime="2026-08-26T05:44:17.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-08-26</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry " itemprop="articleBody" >
+<!-- Slim Top Reading Progress Bar -->
+<div class="pr-progress-track" aria-hidden="true">
+  <div class="pr-progress-fill" id="pr-progress-fill"></div>
+</div>
+
+<div class="pr-shell pr-no-toc" id="pr-shell">
+  <article
+    id="post-SSH与VPN"
+    class="pr-article"
+    itemscope
+    itemprop="blogPost"
+  >
+    <!-- Top Breadcrumb & Tag Pills -->
+    <div class="pr-topbar">
+      <a class="pr-back-pill" href="/blog/#tag=%E5%8C%97%E9%82%AE%E7%BD%91%E5%AE%89">
+        <span aria-hidden="true">&larr;</span>
+        <span>返回「北邮网安」专题</span>
+      </a>
       
-        <h1 id="VPN-和-SSH：它们到底有什么区别？怎么配合使用？"><a href="#VPN-和-SSH：它们到底有什么区别？怎么配合使用？" class="headerlink" title="VPN 和 SSH：它们到底有什么区别？怎么配合使用？"></a>VPN 和 SSH：它们到底有什么区别？怎么配合使用？</h1><p>在平时写代码、做实验或者连实验室服务器时，我们经常会听到两个词：<strong>VPN</strong> 和 <strong>SSH</strong>。</p>
+        <div class="pr-tag-pills">
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E5%8C%97%E9%82%AE%E7%BD%91%E5%AE%89">
+              # 北邮网安
+            </a>
+          
+        </div>
+      
+    </div>
+
+    <!-- Article Header -->
+    <header class="pr-header">
+      <h1 class="pr-title" itemprop="headline">SSH与VPN</h1>
+      <div class="pr-meta">
+        
+          <time class="pr-meta-date" datetime="2026-08-26T05:44:17.000Z" itemprop="datePublished">
+            2026-08-26
+          </time>
+          <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        
+        <span>约 1,198 字</span>
+        <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        <span>预计阅读 3 分钟</span>
+      </div>
+    </header>
+
+    <!-- Mobile Collapsible TOC (auto-shown via JS when headings exist on narrow viewports) -->
+    <details class="pr-mobile-toc" id="pr-mobile-toc" hidden>
+      <summary class="pr-mobile-toc-summary">
+        <span>目录大纲</span>
+        <span class="pr-mobile-toc-chevron" aria-hidden="true">展开 &darr;</span>
+      </summary>
+      <nav class="pr-mobile-toc-nav" id="pr-mobile-toc-nav" aria-label="文章目录"></nav>
+    </details>
+
+    <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
+    <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
+      <h1 id="VPN-和-SSH：它们到底有什么区别？怎么配合使用？"><a href="#VPN-和-SSH：它们到底有什么区别？怎么配合使用？" class="headerlink" title="VPN 和 SSH：它们到底有什么区别？怎么配合使用？"></a>VPN 和 SSH：它们到底有什么区别？怎么配合使用？</h1><p>在平时写代码、做实验或者连实验室服务器时，我们经常会听到两个词：<strong>VPN</strong> 和 <strong>SSH</strong>。</p>
 <p>很多刚接触的同学容易被搞糊涂：“它们俩好像都是用来‘远程连接’的，而且都能加密，到底有啥区别？有了 VPN 为什么还要用 SSH？”</p>
 <p>其实，用一句话就能说清楚它们的关系：</p>
 <blockquote>
@@ -187,133 +232,68 @@ var _hmt = _hmt || [];
 </ul>
 <p>把 VPN 和 SSH 结合起来，你就能在家里、在宿舍舒舒服服地远程操控实验室的高性能服务器了！</p>
 
-      
-
-      
     </div>
-    <div class="article-info article-info-index">
-      
+
+    <!-- Article Footer Actions -->
+    <footer class="pr-footer-bar">
+      <div class="pr-footer-tags">
         
-        
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">北邮网安</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-        
-
-      
-
-      
-        
-<div class="share-btn share-icons tooltip-left">
-  <div class="tooltip tooltip-east">
-    <span class="tooltip-item">
-      <a href="javascript:;" class="share-sns share-outer">
-        <i class="icon icon-share"></i>
-      </a>
-    </span>
-    <span class="tooltip-content">
-      <div class="share-wrap">
-        <div class="share-icons">
-          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
-            <i class="icon icon-weibo"></i>
-          </a>
-          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
-            <i class="icon icon-weixin"></i>
-          </a>
-          <a class="qq share-sns" href="javascript:;" data-type="qq">
-            <i class="icon icon-qq"></i>
-          </a>
-          <a class="douban share-sns" href="javascript:;" data-type="douban">
-            <i class="icon icon-douban"></i>
-          </a>
-          <a class="qzone share-sns" href="javascript:;" data-type="qzone">
-            <i class="icon icon-qzone"></i>
-          </a>
-          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
-            <i class="icon icon-facebook"></i>
-          </a>
-          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
-            <i class="icon icon-twitter"></i>
-          </a>
-          <a class="google share-sns" href="javascript:;" data-type="google">
-            <i class="icon icon-google"></i>
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
-
-<div class="page-modal wx-share js-wx-box">
-    <a class="close js-modal-close" href="javascript:;"><i class="icon icon-close"></i></a>
-    <p>扫一扫，分享到微信</p>
-    <div class="wx-qrcode">
-      <img src="http://s.jiathis.com/qrcode.php?url=http://example.com/2026/08/26/SSH%E4%B8%8EVPN/" alt="微信分享二维码">
-    </div>
-</div>
-
-<div class="mask js-mask"></div>
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-  
-<nav id="article-nav">
-  
-    <a href="/2026/08/29/Docker-%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98%EF%BC%9A%E5%B0%8F%E7%99%BD%E6%8C%87%E5%8D%97%E4%B8%8E%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C/" id="article-nav-newer" class="article-nav-link-wrap">
-      <i class="icon-circle-left"></i>
-      <div class="article-nav-title">
-        
-          Docker 从入门到实战：小白指南与常用操作速查手册
-        
-      </div>
-    </a>
-  
-  
-    <a href="/2026/08/24/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%B8%89%EF%BC%9AWeb%E5%AE%89%E5%85%A8%E5%B8%B8%E8%A7%81%E6%BC%8F%E6%B4%9E/" id="article-nav-older" class="article-nav-link-wrap">
-      <div class="article-nav-title">网络安全三：Web安全常见漏洞</div>
-      <i class="icon-circle-right"></i>
-    </a>
-  
-</nav>
-
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E5%8C%97%E9%82%AE%E7%BD%91%E5%AE%89">
+              # 北邮网安
             </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
+          
+        
+      </div>
+      <div class="pr-footer-actions">
+        <button type="button" class="pr-action-btn" id="pr-copy-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-pr-copy-label>复制文章链接</span>
+        </button>
+        <button type="button" class="pr-action-btn" id="pr-back-top">
+          <span>返回顶部 &uarr;</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modern Prev / Next Cards -->
+    
+      <nav class="pr-post-nav" aria-label="相邻文章导航">
+        
+          <a class="pr-nav-card pr-nav-prev" href="/2026/08/29/Docker-%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E5%AE%9E%E6%88%98%EF%BC%9A%E5%B0%8F%E7%99%BD%E6%8C%87%E5%8D%97%E4%B8%8E%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E9%80%9F%E6%9F%A5%E6%89%8B%E5%86%8C/">
+            <span class="pr-nav-label">&larr; 上一篇</span>
+            <span class="pr-nav-title">Docker 从入门到实战：小白指南与常用操作速查手册</span>
+          </a>
+        
+        
+          <a class="pr-nav-card pr-nav-next" href="/2026/08/24/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%B8%89%EF%BC%9AWeb%E5%AE%89%E5%85%A8%E5%B8%B8%E8%A7%81%E6%BC%8F%E6%B4%9E/">
+            <span class="pr-nav-label">下一篇 &rarr;</span>
+            <span class="pr-nav-title">网络安全三：Web安全常见漏洞</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  <!-- Desktop Sticky TOC Sidebar (auto-populated via JS; hidden if no H2/H3 headings) -->
+  <aside class="pr-toc-aside" id="pr-toc-aside" aria-label="文章目录" hidden>
+    <div class="pr-toc-sticky">
+      <div class="pr-toc-heading">目录大纲</div>
+      <nav class="pr-toc-nav" id="pr-toc-nav"></nav>
+      <div class="pr-toc-progress">
+        <div class="pr-toc-progress-label" id="pr-toc-percent">已阅读 0%</div>
+        <div class="pr-toc-progress-track">
+          <div class="pr-toc-progress-fill" id="pr-toc-bar"></div>
         </div>
-        
-        
+      </div>
     </div>
-</aside>
+  </aside>
+</div>
 
-
-
-  
-  
-  
-
-  
-
-  
-
+<script defer src="/post-reading.js?v=20261210"></script>
 
       </div>
       
@@ -377,6 +357,10 @@ var _hmt = _hmt || [];
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">北邮网安</a>
               </li>
              
@@ -386,10 +370,6 @@ var _hmt = _hmt || [];
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">JAVA</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
               </li>
              
               <li class="article-tag-list-item">

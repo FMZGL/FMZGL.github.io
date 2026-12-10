@@ -28,6 +28,13 @@
   <link rel="stylesheet" type="text/css" href="/./main.266c1c.css">
   <link rel="stylesheet" href="/./custom-beauty.css?v=20260307e">
   <link rel="stylesheet" href="/./frontend-redesign.css?v=home_20261102">
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/post-reading.css?v=20261210">
+  
   <script>
     (function() {
       var savedTheme = localStorage.getItem('theme');
@@ -87,27 +94,65 @@ var _hmt = _hmt || [];
     
     <div class="academic-main full-width">
       <div class="academic-content">
-        <article id="post-powershell常用命令" class="article article-type-post " itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
         
-  
-    <h1 class="article-title" itemprop="name">
-      PowerShell常用命令
-    </h1>
-  
 
-        
-        <a href="/2025/11/18/powershell%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" class="archive-article-date">
-  	<time datetime="2025-11-18T04:40:58.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2025-11-18</time>
-</a>
-        
-      </header>
-    
-    <div class="article-entry " itemprop="articleBody" >
+<!-- Slim Top Reading Progress Bar -->
+<div class="pr-progress-track" aria-hidden="true">
+  <div class="pr-progress-fill" id="pr-progress-fill"></div>
+</div>
+
+<div class="pr-shell pr-no-toc" id="pr-shell">
+  <article
+    id="post-powershell常用命令"
+    class="pr-article"
+    itemscope
+    itemprop="blogPost"
+  >
+    <!-- Top Breadcrumb & Tag Pills -->
+    <div class="pr-topbar">
+      <a class="pr-back-pill" href="/blog/#tag=%E9%A2%82">
+        <span aria-hidden="true">&larr;</span>
+        <span>返回「颂」专题</span>
+      </a>
       
-        <h3 id="1-文件与目录操作"><a href="#1-文件与目录操作" class="headerlink" title="1. 文件与目录操作"></a><strong>1. 文件与目录操作</strong></h3><ul>
+        <div class="pr-tag-pills">
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E9%A2%82">
+              # 颂
+            </a>
+          
+        </div>
+      
+    </div>
+
+    <!-- Article Header -->
+    <header class="pr-header">
+      <h1 class="pr-title" itemprop="headline">PowerShell常用命令</h1>
+      <div class="pr-meta">
+        
+          <time class="pr-meta-date" datetime="2025-11-18T04:40:58.000Z" itemprop="datePublished">
+            2025-11-18
+          </time>
+          <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        
+        <span>约 691 字</span>
+        <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
+        <span>预计阅读 2 分钟</span>
+      </div>
+    </header>
+
+    <!-- Mobile Collapsible TOC (auto-shown via JS when headings exist on narrow viewports) -->
+    <details class="pr-mobile-toc" id="pr-mobile-toc" hidden>
+      <summary class="pr-mobile-toc-summary">
+        <span>目录大纲</span>
+        <span class="pr-mobile-toc-chevron" aria-hidden="true">展开 &darr;</span>
+      </summary>
+      <nav class="pr-mobile-toc-nav" id="pr-mobile-toc-nav" aria-label="文章目录"></nav>
+    </details>
+
+    <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
+    <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
+      <h3 id="1-文件与目录操作"><a href="#1-文件与目录操作" class="headerlink" title="1. 文件与目录操作"></a><strong>1. 文件与目录操作</strong></h3><ul>
 <li><p><code>Get-ChildItem</code>（别名 <code>ls</code>、<code>dir</code>）：列出目录内容</p>
 <p>例：<code>ls C:\Users</code>（列出用户目录下的文件 &#x2F; 文件夹）</p>
 </li>
@@ -237,133 +282,68 @@ var _hmt = _hmt || [];
 </tr>
 </tbody></table>
 
-      
-
-      
     </div>
-    <div class="article-info article-info-index">
-      
+
+    <!-- Article Footer Actions -->
+    <footer class="pr-footer-bar">
+      <div class="pr-footer-tags">
         
-        
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">颂</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-        
-
-      
-
-      
-        
-<div class="share-btn share-icons tooltip-left">
-  <div class="tooltip tooltip-east">
-    <span class="tooltip-item">
-      <a href="javascript:;" class="share-sns share-outer">
-        <i class="icon icon-share"></i>
-      </a>
-    </span>
-    <span class="tooltip-content">
-      <div class="share-wrap">
-        <div class="share-icons">
-          <a class="weibo share-sns" href="javascript:;" data-type="weibo">
-            <i class="icon icon-weibo"></i>
-          </a>
-          <a class="weixin share-sns wxFab" href="javascript:;" data-type="weixin">
-            <i class="icon icon-weixin"></i>
-          </a>
-          <a class="qq share-sns" href="javascript:;" data-type="qq">
-            <i class="icon icon-qq"></i>
-          </a>
-          <a class="douban share-sns" href="javascript:;" data-type="douban">
-            <i class="icon icon-douban"></i>
-          </a>
-          <a class="qzone share-sns" href="javascript:;" data-type="qzone">
-            <i class="icon icon-qzone"></i>
-          </a>
-          <a class="facebook share-sns" href="javascript:;" data-type="facebook">
-            <i class="icon icon-facebook"></i>
-          </a>
-          <a class="twitter share-sns" href="javascript:;" data-type="twitter">
-            <i class="icon icon-twitter"></i>
-          </a>
-          <a class="google share-sns" href="javascript:;" data-type="google">
-            <i class="icon icon-google"></i>
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
-
-<div class="page-modal wx-share js-wx-box">
-    <a class="close js-modal-close" href="javascript:;"><i class="icon icon-close"></i></a>
-    <p>扫一扫，分享到微信</p>
-    <div class="wx-qrcode">
-      <img src="http://s.jiathis.com/qrcode.php?url=http://example.com/2025/11/18/powershell%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" alt="微信分享二维码">
-    </div>
-</div>
-
-<div class="mask js-mask"></div>
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-  
-<nav id="article-nav">
-  
-    <a href="/2025/11/18/%E5%B8%B8%E8%A7%81%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8%E5%8F%8A%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8/" id="article-nav-newer" class="article-nav-link-wrap">
-      <i class="icon-circle-left"></i>
-      <div class="article-nav-title">
-        
-          常见包管理器及简单使用
-        
-      </div>
-    </a>
-  
-  
-    <a href="/2025/11/12/%E4%B8%8D%E4%BB%A5%E7%89%A9%E5%96%9C%EF%BC%8C%E4%B8%8D%E4%BB%A5%E5%B7%B1%E6%82%B2/" id="article-nav-older" class="article-nav-link-wrap">
-      <div class="article-nav-title">不以物喜，不以己悲</div>
-      <i class="icon-circle-right"></i>
-    </a>
-  
-</nav>
-
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
+          
+            <a class="pr-tag-pill" href="/blog/#tag=%E9%A2%82">
+              # 颂
             </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
+          
+        
+      </div>
+      <div class="pr-footer-actions">
+        <button type="button" class="pr-action-btn" id="pr-copy-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span data-pr-copy-label>复制文章链接</span>
+        </button>
+        <button type="button" class="pr-action-btn" id="pr-back-top">
+          <span>返回顶部 &uarr;</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Modern Prev / Next Cards -->
+    
+      <nav class="pr-post-nav" aria-label="相邻文章导航">
+        
+          <a class="pr-nav-card pr-nav-prev" href="/2025/11/18/%E5%B8%B8%E8%A7%81%E5%8C%85%E7%AE%A1%E7%90%86%E5%99%A8%E5%8F%8A%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8/">
+            <span class="pr-nav-label">&larr; 上一篇</span>
+            <span class="pr-nav-title">常见包管理器及简单使用</span>
+          </a>
+        
+        
+          <a class="pr-nav-card pr-nav-next" href="/2025/11/12/%E4%B8%8D%E4%BB%A5%E7%89%A9%E5%96%9C%EF%BC%8C%E4%B8%8D%E4%BB%A5%E5%B7%B1%E6%82%B2/">
+            <span class="pr-nav-label">下一篇 &rarr;</span>
+            <span class="pr-nav-title">不以物喜，不以己悲</span>
+          </a>
+        
+      </nav>
+    
+  </article>
+
+  <!-- Desktop Sticky TOC Sidebar (auto-populated via JS; hidden if no H2/H3 headings) -->
+  <aside class="pr-toc-aside" id="pr-toc-aside" aria-label="文章目录" hidden>
+    <div class="pr-toc-sticky">
+      <div class="pr-toc-heading">目录大纲</div>
+      <nav class="pr-toc-nav" id="pr-toc-nav"></nav>
+      <div class="pr-toc-progress">
+        <div class="pr-toc-progress-label" id="pr-toc-percent">已阅读 0%</div>
+        <div class="pr-toc-progress-track">
+          <div class="pr-toc-progress-fill" id="pr-toc-bar"></div>
         </div>
-        
-        
+      </div>
     </div>
-</aside>
+  </aside>
+</div>
 
-
-
-  
-  
-  
-
-  
-
-  
-
+<script defer src="/post-reading.js?v=20261210"></script>
 
       </div>
       
@@ -427,6 +407,10 @@ var _hmt = _hmt || [];
               </li>
              
               <li class="article-tag-list-item">
+                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
+              </li>
+             
+              <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">北邮网安</a>
               </li>
              
@@ -436,10 +420,6 @@ var _hmt = _hmt || [];
              
               <li class="article-tag-list-item">
                 <a href="javascript:void(0)" class="js-tag color5">JAVA</a>
-              </li>
-             
-              <li class="article-tag-list-item">
-                <a href="javascript:void(0)" class="js-tag color1">C/C++</a>
               </li>
              
               <li class="article-tag-list-item">
