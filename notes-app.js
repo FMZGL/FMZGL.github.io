@@ -278,7 +278,7 @@
       }
       if (inCode) continue;
 
-      var m = lines[i].match(/^(#{1,3})\s+(.+?)\s*#*\s*$/);
+      var m = lines[i].match(/^(#{1,4})\s+(.+?)\s*#*\s*$/);
       if (m) {
         var level = m[1].length;
         var text = m[2].replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').trim();
@@ -295,81 +295,59 @@
   }
 
   function buildOutlineTree(headings) {
-    if (!headings.length) return [];
-    var hasH1 = headings.some(function (h) { return h.level === 1; });
-    var parentLevel = hasH1 ? 1 : 2;
-    var groups = [];
-    var currentGroup = null;
-    var currentSection = null;
-
+    var roots = [];
+    var stack = [];
     for (var i = 0; i < headings.length; i++) {
       var h = headings[i];
-      if (h.level <= parentLevel) {
-        currentGroup = {
-          id: h.id,
-          text: h.text,
-          lineIndex: h.lineIndex,
-          level: h.level,
-          children: []
-        };
-        currentSection = null;
-        groups.push(currentGroup);
-      } else if (h.level === parentLevel + 1) {
-        if (!currentGroup) {
-          currentGroup = {
-            id: h.id,
-            text: '导言',
-            lineIndex: h.lineIndex,
-            level: parentLevel,
-            synthetic: true,
-            children: []
-          };
-          groups.push(currentGroup);
-        }
-        currentSection = {
-          id: h.id,
-          text: h.text,
-          lineIndex: h.lineIndex,
-          level: h.level,
-          isDeep: false,
-          children: []
-        };
-        currentGroup.children.push(currentSection);
+      var node = {
+        id: h.id,
+        text: h.text,
+        lineIndex: h.lineIndex,
+        level: h.level,
+        children: []
+      };
+      while (stack.length && stack[stack.length - 1].level >= node.level) {
+        stack.pop();
+      }
+      if (stack.length) {
+        stack[stack.length - 1].children.push(node);
       } else {
-        if (!currentGroup) {
-          currentGroup = {
-            id: h.id,
-            text: '导言',
-            lineIndex: h.lineIndex,
-            level: parentLevel,
-            synthetic: true,
-            children: []
-          };
-          groups.push(currentGroup);
-        }
-        var deepNode = {
-          id: h.id,
-          text: h.text,
-          lineIndex: h.lineIndex,
-          level: h.level,
-          isDeep: true
-        };
-        if (currentSection) {
-          currentSection.children.push(deepNode);
-        } else {
-          currentGroup.children.push(deepNode);
-        }
+        roots.push(node);
+      }
+      stack.push(node);
+    }
+    return roots;
+  }
+
+  function walkOutlineNodes(nodes, depth, fn) {
+    for (var i = 0; i < nodes.length; i++) {
+      fn(nodes[i], depth);
+      if (nodes[i].children && nodes[i].children.length) {
+        walkOutlineNodes(nodes[i].children, depth + 1, fn);
       }
     }
-    return groups;
+  }
+
+  function initDefaultCollapsed(markdown) {
+    var hs = extractHeadings(markdown);
+    var roots = buildOutlineTree(hs);
+    var map = {};
+    if (hs.length > 14) {
+      walkOutlineNodes(roots, 0, function (node, depth) {
+        if (depth >= 1 && node.children.length > 0) {
+          map[node.id] = true;
+        }
+      });
+    }
+    return map;
   }
 
   function summarizeOutline(md) {
     var hs = extractHeadings(md);
-    var groups = buildOutlineTree(hs);
-    var chapters = groups.length;
+    var roots = buildOutlineTree(hs);
+    var chapters = roots.length;
     var sections = 0;
-    for (var i = 0; i < groups.length; i++) sections += groups[i].children.length;
+    for (var i = 0; i < roots.length; i++) sections += roots[i].children.length;
     if (chapters === 0) return '空白笔记';
     if (sections === 0) return chapters + ' 节';
     return chapters + ' 章 · ' + sections + ' 节';
@@ -504,11 +482,8 @@
       var hMatch = line.match(/^(#{1,4})\s+(.+?)\s*#*\s*$/);
       if (hMatch) {
         var hLevel = hMatch[1].length;
-        var hAttr = '';
-        if (hLevel <= 3) {
-          hAttr = ' id="nt-h-' + headingIdx + '"';
-          headingIdx++;
-        }
+        var hAttr = ' id="nt-h-' + headingIdx + '"';
+        headingIdx++;
         out.push('<h' + hLevel + hAttr + '>' + renderInline(hMatch[2]) + '</h' + hLevel + '>');
         i++;
         continue;
@@ -784,10 +759,10 @@
      ========================================================================== */
   function renderOutline(markdown) {
     state.headings = extractHeadings(markdown);
-    var groups = buildOutlineTree(state.headings);
+    var roots = buildOutlineTree(state.headings);
 
-    if (!groups.length) {
-      tocTree.innerHTML = '<div class="nt-toc-empty">使用 <code># 第一章</code>、<code>## 第一节</code> 编写标题后，这里会自动生成可折叠目录大纲。</div>';
+    if (!roots.length) {
+      tocTree.innerHTML = '<div class="nt-toc-empty">使用 <code>#</code> / <code>##</code> / <code>###</code> / <code>####</code> 编写标题后，这里会自动生成多级可折叠大纲。</div>';
       mobileToc.hidden = true;
       mobileToc.classList.remove('has-headings');
       return;
@@ -796,67 +771,56 @@
     mobileToc.hidden = false;
     mobileToc.classList.add('has-headings');
 
-    function buildTreeHtml(isMobile) {
+    var chevronSvg =
+      '<svg class="nt-toc-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">' +
+        '<path d="M4.5 2.5L8 6L4.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+
+    function renderNodes(nodes, depth, isMobile) {
       var html = '';
-      for (var i = 0; i < groups.length; i++) {
-        var g = groups[i];
-        var hasChildren = g.children.length > 0;
-        var collapsed = Boolean(state.collapsedChapters[g.id]);
-        html += '<div class="nt-toc-group' + (collapsed ? ' is-collapsed' : '') + '" data-nt-group-id="' + escapeHtml(g.id) + '">';
-        html += '<div class="nt-toc-parent-row">';
-        if (hasChildren) {
-          html += '<button type="button" class="nt-toc-fold-btn" data-nt-fold="' + escapeHtml(g.id) + '" aria-label="折叠或展开章节" aria-expanded="' + (!collapsed ? 'true' : 'false') + '">&#9662;</button>';
+      var clampedDepth = Math.min(depth, 3);
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        var hasKids = n.children && n.children.length > 0;
+        var collapsed = hasKids && Boolean(state.collapsedChapters[n.id]);
+        html += '<div class="nt-toc-node' + (collapsed ? ' is-collapsed' : '') + '" data-nt-node-id="' + escapeHtml(n.id) + '">';
+        html += '<div class="nt-toc-row">';
+        if (hasKids) {
+          html += '<button type="button" class="nt-toc-fold-btn" data-nt-fold="' + escapeHtml(n.id) + '" aria-label="折叠或展开" aria-expanded="' + (!collapsed ? 'true' : 'false') + '">' + chevronSvg + '</button>';
         } else {
           html += '<span class="nt-toc-fold-spacer" aria-hidden="true"></span>';
         }
-        html += '<button type="button" class="nt-toc-item-btn is-chapter" data-nt-jump-id="' + escapeHtml(g.id) + '" data-nt-jump-line="' + g.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' + escapeHtml(g.text) + '</button>';
+        html +=
+          '<button type="button" class="nt-toc-link depth-' + clampedDepth + '"' +
+          ' title="' + escapeHtml(n.text) + '"' +
+          ' data-nt-jump-id="' + escapeHtml(n.id) + '"' +
+          ' data-nt-jump-line="' + n.lineIndex + '"' +
+          (isMobile ? ' data-nt-close-mobile' : '') + '>' +
+            escapeHtml(n.text) +
+          '</button>';
         html += '</div>';
 
-        if (hasChildren) {
-          html += '<div class="nt-toc-children">';
-          for (var j = 0; j < g.children.length; j++) {
-            var ch = g.children[j];
-            var subKids = ch.children || [];
-            if (subKids.length > 0) {
-              var subCollapsed = Boolean(state.collapsedChapters[ch.id]);
-              html += '<div class="nt-toc-subgroup' + (subCollapsed ? ' is-collapsed' : '') + '" data-nt-group-id="' + escapeHtml(ch.id) + '">';
-              html += '<div class="nt-toc-sub-row">';
-              html += '<button type="button" class="nt-toc-fold-btn is-sub" data-nt-fold="' + escapeHtml(ch.id) + '" aria-label="折叠或展开小节" aria-expanded="' + (!subCollapsed ? 'true' : 'false') + '">&#9662;</button>';
-              html += '<button type="button" class="nt-toc-child-btn" data-nt-jump-id="' + escapeHtml(ch.id) + '" data-nt-jump-line="' + ch.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' + escapeHtml(ch.text) + '</button>';
-              html += '</div>';
-              html += '<div class="nt-toc-sub-children">';
-              for (var k = 0; k < subKids.length; k++) {
-                var sk = subKids[k];
-                html +=
-                  '<button type="button" class="nt-toc-child-btn is-deep" data-nt-jump-id="' + escapeHtml(sk.id) + '" data-nt-jump-line="' + sk.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' +
-                    escapeHtml(sk.text) +
-                  '</button>';
-              }
-              html += '</div></div>';
-            } else {
-              html +=
-                '<button type="button" class="nt-toc-child-btn' + (ch.isDeep ? ' is-deep' : '') + '" data-nt-jump-id="' + escapeHtml(ch.id) + '" data-nt-jump-line="' + ch.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' +
-                  escapeHtml(ch.text) +
-                '</button>';
-            }
-          }
-          html += '</div>';
+        if (hasKids) {
+          html += '<div class="nt-toc-branch">' + renderNodes(n.children, depth + 1, isMobile) + '</div>';
         }
         html += '</div>';
       }
       return html;
     }
 
-    tocTree.innerHTML = buildTreeHtml(false);
-    mobileTocTree.innerHTML = buildTreeHtml(true);
+    tocTree.innerHTML = renderNodes(roots, 0, false);
+    mobileTocTree.innerHTML = renderNodes(roots, 0, true);
 
-    // Sync "全部折叠 / 全部展开" label
-    var foldableGroups = groups.filter(function (g) { return g.children.length > 0; });
-    var allFolded = foldableGroups.length > 0 && foldableGroups.every(function (g) {
-      return Boolean(state.collapsedChapters[g.id]);
+    // Sync "全部折叠 / 全部展开" label across all foldable nodes
+    var foldableIds = [];
+    walkOutlineNodes(roots, 0, function (node) {
+      if (node.children.length > 0) foldableIds.push(node.id);
+    });
+    var allFolded = foldableIds.length > 0 && foldableIds.every(function (id) {
+      return Boolean(state.collapsedChapters[id]);
     });
     state.allCollapsed = allFolded;
-    tocToggleAll.hidden = foldableGroups.length === 0;
+    tocToggleAll.hidden = foldableIds.length === 0;
     tocToggleAll.textContent = allFolded ? '全部展开' : '全部折叠';
   }
 
@@ -1006,7 +970,8 @@
   }
 
   function openSubject(subjectId, pushHistory, initialMode) {
-    if (!findSubject(subjectId)) {
+    var subj = findSubject(subjectId);
+    if (!subj) {
       goToHub(false);
       return;
     }
@@ -1014,7 +979,7 @@
     state.activeSubjectId = subjectId;
     state.mode = initialMode === 'edit' && state.unlocked ? 'edit' : 'read';
     state.dirty = false;
-    state.collapsedChapters = {};
+    state.collapsedChapters = initDefaultCollapsed(subj.content);
     hubView.hidden = true;
     wsView.hidden = false;
     if (pushHistory !== false) updateHash(subjectId);
@@ -1067,7 +1032,8 @@
     var snippets = {
       h1: '\n# 新章节标题\n\n',
       h2: '\n## 新小节标题\n\n',
-      h3: '\n### 三级小节\n\n',
+      h3: '\n### 三级知识点\n\n',
+      h4: '\n#### 四级细分项\n\n',
       bold: '**重点内容**',
       code: '`code`',
       codeblock: '\n```python\n# 在这里写代码\n```\n',
@@ -1265,13 +1231,13 @@
       return;
     }
 
-    // Fold / unfold chapter or level-2 section in outline
+    // Fold / unfold any level node in outline
     var foldBtn = t.closest('[data-nt-fold]');
     if (foldBtn) {
       var gid = foldBtn.getAttribute('data-nt-fold');
       state.collapsedChapters[gid] = !state.collapsedChapters[gid];
-      var grp = foldBtn.closest('.nt-toc-subgroup') || foldBtn.closest('.nt-toc-group');
-      if (grp) grp.classList.toggle('is-collapsed', state.collapsedChapters[gid]);
+      var nodeEl = foldBtn.closest('.nt-toc-node');
+      if (nodeEl) nodeEl.classList.toggle('is-collapsed', state.collapsedChapters[gid]);
       foldBtn.setAttribute('aria-expanded', !state.collapsedChapters[gid] ? 'true' : 'false');
       return;
     }
@@ -1282,11 +1248,11 @@
       var targetId = jumpBtn.getAttribute('data-nt-jump-id');
       var lineIdx = Number(jumpBtn.getAttribute('data-nt-jump-line') || 0);
 
-      // If clicking a collapsed chapter/section title, auto-expand it
+      // If clicking a collapsed node title, auto-expand it
       if (state.collapsedChapters[targetId]) {
         state.collapsedChapters[targetId] = false;
-        var parentGrp = jumpBtn.closest('.nt-toc-subgroup') || jumpBtn.closest('.nt-toc-group');
-        if (parentGrp) parentGrp.classList.remove('is-collapsed');
+        var parentNode = jumpBtn.closest('.nt-toc-node');
+        if (parentNode) parentNode.classList.remove('is-collapsed');
       }
 
       if (jumpBtn.hasAttribute('data-nt-close-mobile') && mobileToc) {
@@ -1410,18 +1376,12 @@
 
   tocToggleAll.addEventListener('click', function () {
     var nextCollapsed = !state.allCollapsed;
-    var groups = buildOutlineTree(state.headings);
-    for (var i = 0; i < groups.length; i++) {
-      if (groups[i].children.length > 0) {
-        state.collapsedChapters[groups[i].id] = nextCollapsed;
+    var roots = buildOutlineTree(state.headings);
+    walkOutlineNodes(roots, 0, function (node) {
+      if (node.children.length > 0) {
+        state.collapsedChapters[node.id] = nextCollapsed;
       }
-      for (var j = 0; j < groups[i].children.length; j++) {
-        var ch = groups[i].children[j];
-        if (ch.children && ch.children.length > 0) {
-          state.collapsedChapters[ch.id] = nextCollapsed;
-        }
-      }
-    }
+    });
     var src = state.mode === 'edit' ? editorTextarea.value : (findSubject(state.activeSubjectId) || {}).content;
     renderOutline(src || '');
   });
