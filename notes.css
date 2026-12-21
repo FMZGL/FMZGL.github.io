@@ -1107,8 +1107,16 @@ html[data-theme="dark"] .nt-inner-cue {
   color: var(--nt-ink);
 }
 
-.nt-toc-group.is-collapsed .nt-toc-fold-btn {
+.nt-toc-group.is-collapsed > .nt-toc-parent-row > .nt-toc-fold-btn,
+.nt-toc-subgroup.is-collapsed > .nt-toc-sub-row > .nt-toc-fold-btn {
   transform: rotate(-90deg);
+}
+
+.nt-toc-fold-btn.is-sub {
+  width: 18px;
+  height: 24px;
+  font-size: 0.66rem;
+  margin-left: -12px;
 }
 
 .nt-toc-fold-spacer {
@@ -1155,8 +1163,35 @@ html[data-theme="dark"] .nt-inner-cue {
   border-left: 1px solid var(--nt-border);
 }
 
-.nt-toc-group.is-collapsed .nt-toc-children {
+.nt-toc-group.is-collapsed > .nt-toc-children,
+.nt-toc-subgroup.is-collapsed > .nt-toc-sub-children {
   display: none;
+}
+
+.nt-toc-subgroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.nt-toc-sub-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.nt-toc-sub-row > .nt-toc-child-btn {
+  flex: 1;
+  margin-left: -2px;
+  padding-left: 6px;
+}
+
+.nt-toc-sub-children {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 1px 0 4px 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--nt-border-subtle);
 }
 
 .nt-toc-child-btn {
@@ -1177,7 +1212,8 @@ html[data-theme="dark"] .nt-inner-cue {
 }
 
 .nt-toc-child-btn.is-deep {
-  padding-left: 22px;
+  padding-left: 10px;
+  margin-left: -13px;
   font-size: 0.76rem;
 }
 

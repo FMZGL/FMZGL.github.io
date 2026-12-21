@@ -300,6 +300,7 @@
     var parentLevel = hasH1 ? 1 : 2;
     var groups = [];
     var currentGroup = null;
+    var currentSection = null;
 
     for (var i = 0; i < headings.length; i++) {
       var h = headings[i];
@@ -311,7 +312,29 @@
           level: h.level,
           children: []
         };
+        currentSection = null;
         groups.push(currentGroup);
+      } else if (h.level === parentLevel + 1) {
+        if (!currentGroup) {
+          currentGroup = {
+            id: h.id,
+            text: '导言',
+            lineIndex: h.lineIndex,
+            level: parentLevel,
+            synthetic: true,
+            children: []
+          };
+          groups.push(currentGroup);
+        }
+        currentSection = {
+          id: h.id,
+          text: h.text,
+          lineIndex: h.lineIndex,
+          level: h.level,
+          isDeep: false,
+          children: []
+        };
+        currentGroup.children.push(currentSection);
       } else {
         if (!currentGroup) {
           currentGroup = {
@@ -324,13 +347,18 @@
           };
           groups.push(currentGroup);
         }
-        currentGroup.children.push({
+        var deepNode = {
           id: h.id,
           text: h.text,
           lineIndex: h.lineIndex,
           level: h.level,
-          isDeep: h.level > parentLevel + 1
-        });
+          isDeep: true
+        };
+        if (currentSection) {
+          currentSection.children.push(deepNode);
+        } else {
+          currentGroup.children.push(deepNode);
+        }
       }
     }
     return groups;
@@ -788,10 +816,29 @@
           html += '<div class="nt-toc-children">';
           for (var j = 0; j < g.children.length; j++) {
             var ch = g.children[j];
-            html +=
-              '<button type="button" class="nt-toc-child-btn' + (ch.isDeep ? ' is-deep' : '') + '" data-nt-jump-id="' + escapeHtml(ch.id) + '" data-nt-jump-line="' + ch.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' +
-                escapeHtml(ch.text) +
-              '</button>';
+            var subKids = ch.children || [];
+            if (subKids.length > 0) {
+              var subCollapsed = Boolean(state.collapsedChapters[ch.id]);
+              html += '<div class="nt-toc-subgroup' + (subCollapsed ? ' is-collapsed' : '') + '" data-nt-group-id="' + escapeHtml(ch.id) + '">';
+              html += '<div class="nt-toc-sub-row">';
+              html += '<button type="button" class="nt-toc-fold-btn is-sub" data-nt-fold="' + escapeHtml(ch.id) + '" aria-label="折叠或展开小节" aria-expanded="' + (!subCollapsed ? 'true' : 'false') + '">&#9662;</button>';
+              html += '<button type="button" class="nt-toc-child-btn" data-nt-jump-id="' + escapeHtml(ch.id) + '" data-nt-jump-line="' + ch.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' + escapeHtml(ch.text) + '</button>';
+              html += '</div>';
+              html += '<div class="nt-toc-sub-children">';
+              for (var k = 0; k < subKids.length; k++) {
+                var sk = subKids[k];
+                html +=
+                  '<button type="button" class="nt-toc-child-btn is-deep" data-nt-jump-id="' + escapeHtml(sk.id) + '" data-nt-jump-line="' + sk.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' +
+                    escapeHtml(sk.text) +
+                  '</button>';
+              }
+              html += '</div></div>';
+            } else {
+              html +=
+                '<button type="button" class="nt-toc-child-btn' + (ch.isDeep ? ' is-deep' : '') + '" data-nt-jump-id="' + escapeHtml(ch.id) + '" data-nt-jump-line="' + ch.lineIndex + '"' + (isMobile ? ' data-nt-close-mobile' : '') + '>' +
+                  escapeHtml(ch.text) +
+                '</button>';
+            }
           }
           html += '</div>';
         }
@@ -1218,12 +1265,12 @@
       return;
     }
 
-    // Fold / unfold chapter in outline
+    // Fold / unfold chapter or level-2 section in outline
     var foldBtn = t.closest('[data-nt-fold]');
     if (foldBtn) {
       var gid = foldBtn.getAttribute('data-nt-fold');
       state.collapsedChapters[gid] = !state.collapsedChapters[gid];
-      var grp = foldBtn.closest('.nt-toc-group');
+      var grp = foldBtn.closest('.nt-toc-subgroup') || foldBtn.closest('.nt-toc-group');
       if (grp) grp.classList.toggle('is-collapsed', state.collapsedChapters[gid]);
       foldBtn.setAttribute('aria-expanded', !state.collapsedChapters[gid] ? 'true' : 'false');
       return;
@@ -1235,10 +1282,10 @@
       var targetId = jumpBtn.getAttribute('data-nt-jump-id');
       var lineIdx = Number(jumpBtn.getAttribute('data-nt-jump-line') || 0);
 
-      // If clicking a collapsed chapter title, auto-expand it
+      // If clicking a collapsed chapter/section title, auto-expand it
       if (state.collapsedChapters[targetId]) {
         state.collapsedChapters[targetId] = false;
-        var parentGrp = jumpBtn.closest('.nt-toc-group');
+        var parentGrp = jumpBtn.closest('.nt-toc-subgroup') || jumpBtn.closest('.nt-toc-group');
         if (parentGrp) parentGrp.classList.remove('is-collapsed');
       }
 
@@ -1367,6 +1414,12 @@
     for (var i = 0; i < groups.length; i++) {
       if (groups[i].children.length > 0) {
         state.collapsedChapters[groups[i].id] = nextCollapsed;
+      }
+      for (var j = 0; j < groups[i].children.length; j++) {
+        var ch = groups[i].children[j];
+        if (ch.children && ch.children.length > 0) {
+          state.collapsedChapters[ch.id] = nextCollapsed;
+        }
       }
     }
     var src = state.mode === 'edit' ? editorTextarea.value : (findSubject(state.activeSubjectId) || {}).content;
