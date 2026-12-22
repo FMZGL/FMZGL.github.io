@@ -6,17 +6,17 @@
   <meta name="renderer" content="webkit">
   <meta http-equiv="X-UA-Compatible" content="IE=edge" >
   <link rel="dns-prefetch" href="http://example.com">
-  <title>MCP协议技术解析和开发指南 | Tengfei Zhang - HomePage</title>
+  <title>MCP协议 | Tengfei Zhang - HomePage</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="Model Context Protocol (MCP) 技术解析与开发指南Model Context Protocol (MCP，模型上下文协议) 是由 Anthropic 于 2024 年底开源推出的一套标准化开放协议。它旨在为大型语言模型（LLM）与外部数据源、工具及服务之间建立统一、安全、双向的通信桥梁。 在业界，MCP 常被形象地比喻为 “AI 时代的 USB-C 接口”——只要遵循同一">
+  <meta name="description" content="Harness├── 1. 感知与记忆：上下文、历史、长期记忆├── 2. 行动与循环│   ├── 主循环：思考 → 行动 → 观察 → 再思考│   └── 工具层│       ├── 内置工具（Agent 自带）│       └── MCP 工具（外挂，标准接口）│           ├── 本地 Server：文件、终端、数据库│           └── 远程 Server：No">
 <meta property="og:type" content="article">
-<meta property="og:title" content="MCP协议技术解析和开发指南">
+<meta property="og:title" content="MCP协议">
 <meta property="og:url" content="http://example.com/2026/11/28/MCP%E5%8D%8F%E8%AE%AE%E6%8A%80%E6%9C%AF%E8%A7%A3%E6%9E%90%E5%92%8C%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97/index.html">
 <meta property="og:site_name" content="Tengfei Zhang - HomePage">
-<meta property="og:description" content="Model Context Protocol (MCP) 技术解析与开发指南Model Context Protocol (MCP，模型上下文协议) 是由 Anthropic 于 2024 年底开源推出的一套标准化开放协议。它旨在为大型语言模型（LLM）与外部数据源、工具及服务之间建立统一、安全、双向的通信桥梁。 在业界，MCP 常被形象地比喻为 “AI 时代的 USB-C 接口”——只要遵循同一">
+<meta property="og:description" content="Harness├── 1. 感知与记忆：上下文、历史、长期记忆├── 2. 行动与循环│   ├── 主循环：思考 → 行动 → 观察 → 再思考│   └── 工具层│       ├── 内置工具（Agent 自带）│       └── MCP 工具（外挂，标准接口）│           ├── 本地 Server：文件、终端、数据库│           └── 远程 Server：No">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-28T05:34:24.000Z">
-<meta property="article:modified_time" content="2026-11-28T05:36:12.565Z">
+<meta property="article:modified_time" content="2026-12-22T15:34:22.100Z">
 <meta property="article:tag" content="大模型">
 <meta name="twitter:card" content="summary">
   
@@ -124,7 +124,7 @@ var _hmt = _hmt || [];
 
     <!-- Article Header -->
     <header class="pr-header">
-      <h1 class="pr-title" itemprop="headline">MCP协议技术解析和开发指南</h1>
+      <h1 class="pr-title" itemprop="headline">MCP协议</h1>
       <div class="pr-meta">
         
           <time class="pr-meta-date" datetime="2026-11-28T05:34:24.000Z" itemprop="datePublished">
@@ -132,9 +132,9 @@ var _hmt = _hmt || [];
           </time>
           <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
         
-        <span>约 1,456 字</span>
+        <span>约 695 字</span>
         <span class="pr-meta-dot" aria-hidden="true">&middot;</span>
-        <span>预计阅读 4 分钟</span>
+        <span>预计阅读 2 分钟</span>
       </div>
     </header>
 
@@ -149,85 +149,29 @@ var _hmt = _hmt || [];
 
     <!-- Article Prose Body (retains .article-entry for Mermaid & Viewer compatibility) -->
     <div class="pr-prose article-entry" id="pr-prose" itemprop="articleBody">
-      <h1 id="Model-Context-Protocol-MCP-技术解析与开发指南"><a href="#Model-Context-Protocol-MCP-技术解析与开发指南" class="headerlink" title="Model Context Protocol (MCP) 技术解析与开发指南"></a>Model Context Protocol (MCP) 技术解析与开发指南</h1><p><strong>Model Context Protocol (MCP，模型上下文协议)</strong> 是由 Anthropic 于 2024 年底开源推出的一套标准化开放协议。它旨在为大型语言模型（LLM）与外部数据源、工具及服务之间建立统一、安全、双向的通信桥梁。</p>
-<p>在业界，MCP 常被形象地比喻为 <strong>“AI 时代的 USB-C 接口”</strong>——只要遵循同一套规范，任何 AI 应用（Host&#x2F;Client）都可以即插即用地连接任何外部工具或数据源（Server），彻底摆脱过去“每个模型 + 每个工具都要单独写一套胶水代码”的碎片化困境。</p>
-<hr>
-<h2 id="1-为什么需要-MCP？（核心痛点）"><a href="#1-为什么需要-MCP？（核心痛点）" class="headerlink" title="1. 为什么需要 MCP？（核心痛点）"></a>1. 为什么需要 MCP？（核心痛点）</h2><p>在 MCP 出现之前，将 LLM 接入外部系统（如本地文件系统、PostgreSQL 数据库、GitHub、Notion 或自定义业务 API）面临典型的 <strong>$M \times N$ 集成难题</strong>：</p>
+      <p><strong>Harness</strong><br><strong>├── 1. 感知与记忆：上下文、历史、长期记忆</strong><br><strong>├── 2. 行动与循环</strong><br><strong>│   ├── 主循环：思考 → 行动 → 观察 → 再思考</strong><br><strong>│   └── 工具层</strong><br><strong>│       ├── 内置工具（Agent 自带）</strong><br><strong>│       └── MCP 工具（外挂，标准接口）</strong><br><strong>│           ├── 本地 Server：文件、终端、数据库</strong><br><strong>│           └── 远程 Server：Notion、GitHub、Gmail</strong><br><strong>└── 3. 边界与反馈：权限确认、沙箱、验证重试</strong></p>
+<p>MCP（Model Context Protocol）在 Agent 里的作用，一句话：<strong>它是 Agent 的“手”和“眼睛”的标准接口</strong>。</p>
+<h3 id="先说没有-MCP-时的问题"><a href="#先说没有-MCP-时的问题" class="headerlink" title="先说没有 MCP 时的问题"></a>先说没有 MCP 时的问题</h3><p>大模型本身只会生成文本。它不知道现在几点、查不了你的文件、发不了邮件、调不了数据库。想让它干活，开发者得为每个工具单独写对接代码：接 Gmail 写一套、接日历写一套、接数据库又写一套。N 个模型 × M 个工具 &#x3D; N×M 套对接，乱成一锅粥。</p>
+<h3 id="MCP-做了什么"><a href="#MCP-做了什么" class="headerlink" title="MCP 做了什么"></a><strong>MCP 做了什么</strong></h3><p>Anthropic 定的一个开放协议，规定了工具怎么向模型“自我介绍”、模型怎么调用工具、结果怎么返回。类比你学过的分类：它属于<strong>协议与标准</strong>那一类，和 HTTP 之于 Web 一样。</p>
+<p>结构分三方：</p>
 <ul>
-<li><strong>传统模式（$M \times N$）：</strong> 如果有 $M$ 个 AI 应用（如 Claude、Cursor、自研 Agent）和 $N$ 个外部数据源，开发者需要维护 $M \times N$ 套定制化的 Function Calling 适配层、鉴权逻辑与上下文注入代码。</li>
-<li><strong>MCP 模式（$M + N$）：</strong> 工具提供方只需编写 1 个标准的 <code>MCP Server</code>，AI 应用只需实现 1 套 <code>MCP Client</code> 协议栈，即可实现全生态互通。</li>
+<li><strong>MCP Host</strong>：Agent 本体（比如 Muse、Claude Code），负责思考和决策</li>
+<li><strong>MCP Client</strong>：Host 内部的连接器，一对一连一个 Server</li>
+<li><strong>MCP Server</strong>：工具提供方，把能力包装成标准接口（文件系统、GitHub、数据库、浏览器……）</li>
 </ul>
-<hr>
-<h2 id="2-MCP-核心架构"><a href="#2-MCP-核心架构" class="headerlink" title="2. MCP 核心架构"></a>2. MCP 核心架构</h2><p>MCP 采用经典的 <strong>客户端-服务器（Client-Server）</strong> 架构，底层基于 <strong>JSON-RPC 2.0</strong> 消息格式进行通信。</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">+-------------------------------------------------------+</span><br><span class="line">|                   MCP Host (宿主应用)                   |</span><br><span class="line">|        (如 Claude Desktop / Cursor / OpenAI Codex)     |</span><br><span class="line">|                                                       |</span><br><span class="line">|   +---------------+   +---------------+               |</span><br><span class="line">|   |  MCP Client   |   |  MCP Client   |   ...         |</span><br><span class="line">|   +-------+-------+   +-------+-------+               |</span><br><span class="line">+-----------|-------------------|-----------------------+</span><br><span class="line">            | (JSON-RPC 2.0)    | (JSON-RPC 2.0)</span><br><span class="line">            v                   v</span><br><span class="line">+-------------------+   +-------------------+</span><br><span class="line">|    MCP Server A   |   |    MCP Server B   |</span><br><span class="line">|  (本地文件 / Git)  |   | (数据库 / Notion) |</span><br><span class="line">+-------------------+   +-------------------+</span><br></pre></td></tr></table></figure>
-
-<h3 id="三大核心角色"><a href="#三大核心角色" class="headerlink" title="三大核心角色"></a>三大核心角色</h3><ol>
-<li><strong>MCP Host（宿主程序）：</strong> 直接面向用户的 AI 应用程序，负责管理 LLM 对话生命周期、权限审批与多个 Client 实例（例如 Claude Code、IDE 插件、自研 Agent 框架）。</li>
-<li><strong>MCP Client（协议客户端）：</strong> 运行在 Host 内部，与对应的 MCP Server 保持 <strong>1:1 的有状态连接</strong>，负责能力协商、请求转发与响应解析。</li>
-<li><strong>MCP Server（协议服务端）：</strong> 轻量级独立进程或远程服务，封装具体的外部系统（如本地命令行、Docker 环境、REST API、知识库），向 Client 暴露标准化的上下文与操作能力。</li>
+<h3 id="一次调用长这样"><a href="#一次调用长这样" class="headerlink" title="一次调用长这样"></a><strong>一次调用长这样</strong></h3><ol>
+<li>Agent 启动时，MCP Server 把工具清单发给模型：“我有 read_file、search_web、send_email，每个工具的参数是……”</li>
+<li>你提需求，模型判断需要哪个工具，生成结构化调用：“调 search_web，参数 query&#x3D;……”</li>
+<li>Host 通过 MCP 把调用发给 Server，Server 真正执行</li>
+<li>结果返回给模型，模型读完继续思考：够了就回答，不够就再调下一个工具</li>
 </ol>
-<hr>
-<h2 id="3-MCP-的三大核心原语（Primitives）"><a href="#3-MCP-的三大核心原语（Primitives）" class="headerlink" title="3. MCP 的三大核心原语（Primitives）"></a>3. MCP 的三大核心原语（Primitives）</h2><p>MCP Server 通过协议向大模型暴露三类标准能力，分别对应不同的控制权归属：</p>
-<table>
-<thead>
-<tr>
-<th align="left">原语类型</th>
-<th align="left">控制方</th>
-<th align="left">核心作用</th>
-<th align="left">典型示例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td align="left"><strong>Resources（资源）</strong></td>
-<td align="left"><strong>应用控制</strong> (App-controlled)</td>
-<td align="left">提供只读的结构化&#x2F;非结构化上下文数据，类似 REST 中的 <code>GET</code></td>
-<td align="left">本地文件内容、数据库 Schema、系统日志、API 响应快照</td>
-</tr>
-<tr>
-<td align="left"><strong>Tools（工具）</strong></td>
-<td align="left"><strong>模型控制</strong> (Model-controlled)</td>
-<td align="left">允许 LLM 自主决策调用的可执行函数，具有副作用或计算逻辑</td>
-<td align="left">执行 SQL 查询、创建 GitHub Issue、运行 Shell 脚本</td>
-</tr>
-<tr>
-<td align="left"><strong>Prompts（提示词模板）</strong></td>
-<td align="left"><strong>用户控制</strong> (User-controlled)</td>
-<td align="left">预定义的高质量交互工作流或指令模板，通常表现为快捷斜杠命令</td>
-<td align="left"><code>/code-review</code>、<code>/generate-unit-test</code>、固定格式的报告模板</td>
-</tr>
-</tbody></table>
-<blockquote>
-<p><strong>补充特性（Sampling 采样）：</strong> MCP 还支持反向请求——Server 可以请求 Client 调用宿主环境的 LLM 进行推理（例如 Server 需要摘要一段超长日志后再返回结果），实现双向智能协作。</p>
-</blockquote>
-<hr>
-<h2 id="4-传输层机制（Transport-Layer）"><a href="#4-传输层机制（Transport-Layer）" class="headerlink" title="4. 传输层机制（Transport Layer）"></a>4. 传输层机制（Transport Layer）</h2><p>MCP 将协议逻辑与传输方式解耦，目前主要支持两种传输机制：</p>
-<ol>
-<li><strong>stdio（标准输入&#x2F;输出）：</strong><ul>
-<li><strong>适用场景：</strong> 本地进程间通信（IPC）。Host 直接以子进程方式启动 MCP Server（如 <code>npx</code> 或 <code>uvx</code> 运行本地脚本），通过 <code>stdin</code> 和 <code>stdout</code> 读写 JSON-RPC 消息。</li>
-<li><strong>优势：</strong> 零网络开销、天然隔离、无需配置端口与 SSL 证书，是目前本地开发工具最常用的方式。</li>
+<p>这个循环就是 Agent 的核心：<strong>思考 → 调工具 → 看结果 → 再思考</strong>。MCP 管的是中间那步的标准化。</p>
+<h3 id="为什么重要"><a href="#为什么重要" class="headerlink" title="为什么重要"></a><strong>为什么重要</strong></h3><ul>
+<li><strong>解耦</strong>：工具开发者写一次 MCP Server，所有支持 MCP 的 Agent 都能用；Agent 开发者接一次协议，所有 MCP 工具都能用。N×M 变成 N+M</li>
+<li><strong>可组合</strong>：一个 Agent 同时挂文件、搜索、数据库、邮件等多个 Server，能力拼装</li>
+<li><strong>权限边界</strong>：工具在 Server 侧执行，Agent 只能调用暴露出来的接口，碰不到底层——这正是你前几天聊的形式化&#x2F;安全问题在工程上的落地：给 Agent 的能力划边界。<strong>大部分工具执行都是通过http请求完成的，还有一部分比如读写文件在本地完成</strong></li>
 </ul>
-</li>
-<li><strong>Streamable HTTP（流式 HTTP，演进自早期 SSE）：</strong><ul>
-<li><strong>适用场景：</strong> 远程部署的云端 MCP Server 或多租户微服务。</li>
-<li><strong>优势：</strong> 支持标准 HTTP POST 请求与 Server-Sent Events (SSE) 流式推送，便于接入 OAuth 2.1 鉴权、负载均衡与分布式容器部署。</li>
-</ul>
-</li>
-</ol>
-<hr>
-<h2 id="5-最小配置与工作流示例"><a href="#5-最小配置与工作流示例" class="headerlink" title="5. 最小配置与工作流示例"></a>5. 最小配置与工作流示例</h2><p>以在支持 MCP 的客户端中接入一个<strong>文件系统 MCP Server</strong> 为例，配置文件通常如下：</p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;mcpServers&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;filesystem&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;command&quot;</span><span class="punctuation">:</span> <span class="string">&quot;npx&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;args&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">        <span class="string">&quot;-y&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="string">&quot;@modelcontextprotocol/server-filesystem&quot;</span><span class="punctuation">,</span></span><br><span class="line">        <span class="string">&quot;/workspace/projects&quot;</span></span><br><span class="line">      <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;env&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">        <span class="attr">&quot;NODE_ENV&quot;</span><span class="punctuation">:</span> <span class="string">&quot;production&quot;</span></span><br><span class="line">      <span class="punctuation">&#125;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
-
-<h3 id="一次完整的调用时序"><a href="#一次完整的调用时序" class="headerlink" title="一次完整的调用时序"></a>一次完整的调用时序</h3><ol>
-<li><strong>初始化（Initialize）：</strong> Host 启动 <code>filesystem</code> Server，双方交换协议版本号与支持的能力列表（Capabilities）。</li>
-<li><strong>能力发现（Discovery）：</strong> Client 发送 <code>tools/list</code> 请求，Server 返回可用工具清单（如 <code>read_file</code>、<code>write_file</code>、<code>search_files</code>）及其 JSON Schema 参数定义。</li>
-<li><strong>模型推理与决策：</strong> 用户提问 <em>“帮我检查项目中所有的 Docker 配置文件”</em>，Host 将可用 Tools 注入 LLM 上下文，模型决定调用 <code>search_files(pattern=&quot;*docker*&quot;)</code>。</li>
-<li><strong>执行与回填：</strong> Client 发送 <code>tools/call</code> 给 Server -&gt; Server 在安全沙箱目录内检索并返回结果 -&gt; Host 将结果拼接到对话上下文中 -&gt; LLM 生成最终分析回答。</li>
-</ol>
-<hr>
-<h2 id="6-MCP-与传统-Function-Calling-的区别"><a href="#6-MCP-与传统-Function-Calling-的区别" class="headerlink" title="6. MCP 与传统 Function Calling 的区别"></a>6. MCP 与传统 Function Calling 的区别</h2><ul>
-<li><strong>Function Calling 是模型层面的推理机制：</strong> 它定义了“模型如何输出结构化 JSON 来表达调用意图”，但不管函数在哪里运行、如何鉴权、如何管理状态。</li>
-<li><strong>MCP 是系统层面的通信协议：</strong> 它在 Function Calling 之上构建了完整的工程基础设施——包括工具的动态发现（Dynamic Discovery）、长连接状态维护、跨进程&#x2F;跨网络传输、安全权限边界以及资源&#x2F;提示词的统一管理。</li>
-</ul>
+<p>一句话总结：<strong>大模型是脑，MCP 是神经接口标准，让脑能接上各种手脚和感官，而且即插即用。</strong></p>
 
     </div>
 
