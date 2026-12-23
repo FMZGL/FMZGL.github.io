@@ -527,25 +527,42 @@
         continue;
       }
 
-      // Unordered List
-      if (/^\s*[-*+]\s+/.test(line)) {
-        var ulItems = [];
-        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
-          ulItems.push('<li>' + renderInline(lines[i].replace(/^\s*[-*+]\s+/, '')) + '</li>');
-          i++;
-        }
-        out.push('<ul>' + ulItems.join('') + '</ul>');
-        continue;
-      }
+      // Unordered & Ordered Lists (with proper multi-level nesting)
+      var listRe = /^([ \t]*)([-*+]|\d+\.)\s+(.*)$/;
+      if (listRe.test(line)) {
+        var listStack = [];
+        var listHtml = '';
 
-      // Ordered List
-      if (/^\s*\d+\.\s+/.test(line)) {
-        var olItems = [];
-        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-          olItems.push('<li>' + renderInline(lines[i].replace(/^\s*\d+\.\s+/, '')) + '</li>');
+        while (i < lines.length && listRe.test(lines[i])) {
+          var lm = lines[i].match(listRe);
+          var rawIndent = lm[1].replace(/\t/g, '  ').length;
+          var listTag = /^\d+\.$/.test(lm[2]) ? 'ol' : 'ul';
+          var itemContent = renderInline(lm[3]);
+
+          while (listStack.length > 1 && rawIndent < listStack[listStack.length - 1].indent) {
+            listHtml += '</li></' + listStack.pop().tag + '>';
+          }
+
+          if (!listStack.length) {
+            listStack.push({ indent: rawIndent, tag: listTag });
+            listHtml += '<' + listTag + '><li>' + itemContent;
+          } else if (rawIndent > listStack[listStack.length - 1].indent) {
+            listStack.push({ indent: rawIndent, tag: listTag });
+            listHtml += '<' + listTag + '><li>' + itemContent;
+          } else if (listStack[listStack.length - 1].tag !== listTag) {
+            listHtml += '</li></' + listStack.pop().tag + '>';
+            listStack.push({ indent: rawIndent, tag: listTag });
+            listHtml += '<' + listTag + '><li>' + itemContent;
+          } else {
+            listHtml += '</li><li>' + itemContent;
+          }
           i++;
         }
-        out.push('<ol>' + olItems.join('') + '</ol>');
+
+        while (listStack.length) {
+          listHtml += '</li></' + listStack.pop().tag + '>';
+        }
+        out.push(listHtml);
         continue;
       }
 

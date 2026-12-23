@@ -970,6 +970,26 @@ html[data-theme="dark"] .nt-inner-cue {
   color: var(--nt-subj);
 }
 
+.academic-content #nt-read-body.pr-prose ul ul,
+.academic-content #nt-read-body.pr-prose ol ul {
+  list-style-type: circle;
+  margin-top: 0.42em;
+  margin-bottom: 0.45em;
+  padding-left: 1.45em;
+}
+
+.academic-content #nt-read-body.pr-prose ul ul ul,
+.academic-content #nt-read-body.pr-prose ol ul ul {
+  list-style-type: square;
+}
+
+.academic-content #nt-read-body.pr-prose ol ol,
+.academic-content #nt-read-body.pr-prose ul ol {
+  margin-top: 0.42em;
+  margin-bottom: 0.45em;
+  padding-left: 1.45em;
+}
+
 .academic-content #nt-read-body.pr-prose blockquote {
   border-left-color: var(--nt-subj) !important;
 }
