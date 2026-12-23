@@ -824,6 +824,24 @@
     tocToggleAll.textContent = allFolded ? '全部展开' : '全部折叠';
   }
 
+  function applySubjectAccent(hexColor) {
+    var hex = (typeof hexColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(hexColor.trim()))
+      ? hexColor.trim()
+      : '#0056B3';
+    var r = parseInt(hex.slice(1, 3), 16);
+    var g = parseInt(hex.slice(3, 5), 16);
+    var b = parseInt(hex.slice(5, 7), 16);
+    if (wsView) {
+      wsView.style.setProperty('--nt-subj', hex);
+      wsView.style.setProperty('--nt-subj-soft', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.085)');
+      wsView.style.setProperty('--nt-subj-softer', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.04)');
+      wsView.style.setProperty('--nt-subj-border', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.24)');
+    }
+    if (progressFill) {
+      progressFill.style.background = hex;
+    }
+  }
+
   /* ==========================================================================
      Rendering: Subject Workspace (Read Mode & Edit Mode)
      ========================================================================== */
@@ -833,6 +851,8 @@
       goToHub(false);
       return;
     }
+
+    applySubjectAccent(subj.color);
 
     var isEdit = state.mode === 'edit';
     wsTitle.textContent = subj.title;
