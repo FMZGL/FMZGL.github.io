@@ -865,13 +865,13 @@ html[data-theme="dark"] .nt-inner-cue {
 
 .academic-content #nt-read-body.pr-prose h1 {
   position: relative;
-  font-size: 1.54rem;
+  font-size: 1.56rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   margin: 2.35em 0 1em;
-  padding: 0 0 12px 16px;
+  padding: 0 0 11px 0;
   border-bottom: 2px solid var(--nt-border-subtle);
-  background-image: linear-gradient(90deg, var(--nt-subj), transparent 65%);
+  background-image: linear-gradient(90deg, var(--nt-subj), transparent 58%);
   background-size: 100% 2px;
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -880,17 +880,6 @@ html[data-theme="dark"] .nt-inner-cue {
 
 .academic-content #nt-read-body.pr-prose > h1:first-child {
   margin-top: 0;
-}
-
-.academic-content #nt-read-body.pr-prose h1::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.14em;
-  height: 1.1em;
-  width: 6px;
-  border-radius: 3px;
-  background: var(--nt-subj);
 }
 
 .academic-content #nt-read-body.pr-prose h2 {
@@ -917,51 +906,29 @@ html[data-theme="dark"] .nt-inner-cue {
 }
 
 .academic-content #nt-read-body.pr-prose h3 {
-  position: relative;
-  font-size: 1.09rem;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 1.12rem;
   font-weight: 700;
-  margin: 1.6em 0 0.7em;
-  padding-left: 22px;
-  border-bottom: 0;
-  color: var(--nt-ink);
-}
-
-.academic-content #nt-read-body.pr-prose h3::before {
-  content: "";
-  position: absolute;
-  left: 1px;
-  top: 50%;
-  width: 12px;
-  height: 2.5px;
-  border-radius: 999px;
-  background: var(--nt-subj);
-  transform: translateY(-50%);
+  margin: 1.65em 0 0.72em;
+  padding: 0 0 4px 0;
+  border-bottom: 2px solid var(--nt-subj-border);
+  color: var(--nt-subj);
 }
 
 .academic-content #nt-read-body.pr-prose h4 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  display: block;
   width: fit-content;
   max-width: 100%;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  margin: 1.35em 0 0.6em;
-  padding: 3px 11px 3px 9px;
+  margin: 1.35em 0 0.58em;
+  padding: 3px 11px;
   border-radius: 6px;
-  background: var(--nt-surface);
-  border: 1px solid var(--nt-border);
-  color: var(--nt-ink);
-}
-
-.academic-content #nt-read-body.pr-prose h4::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  border: 1.8px solid var(--nt-subj);
-  background: var(--nt-bg);
-  flex-shrink: 0;
+  background: var(--nt-pill);
+  border: 0;
+  color: var(--nt-ink-secondary);
 }
 
 /* Harmonize list markers, blockquotes & progress bar with active subject color */
