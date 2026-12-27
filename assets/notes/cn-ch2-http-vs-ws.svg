@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="传统HTTP轮询与WebSocket双向全双工长连接对比图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .card-hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700; }
+      .node { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #0f766e; }
+    </style>
+    <marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="aS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="aT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="380" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">传统 HTTP（一问一答 / 轮询）vs WebSocket（全双工实时推送）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">为什么聊天室、实时行情、在线协作都要用 WebSocket？</text>
+
+  <!-- LEFT: HTTP Polling -->
+  <rect x="26" y="76" width="420" height="280" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="236" y="104" text-anchor="middle" class="card-hd" fill="#0056b3">传统 HTTP（半双工 · 必须客户端先问）</text>
+
+  <rect x="52" y="122" width="84" height="30" rx="6" fill="#0056b3"/>
+  <text x="94" y="142" text-anchor="middle" class="node">Client</text>
+  <rect x="336" y="122" width="84" height="30" rx="6" fill="#475569"/>
+  <text x="378" y="142" text-anchor="middle" class="node">Server</text>
+
+  <line x1="94" y1="152" x2="94" y2="306" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <line x1="378" y1="152" x2="378" y2="306" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+  <line x1="98" y1="176" x2="370" y2="176" stroke="#0056b3" stroke-width="1.8" marker-end="url(#aB)"/>
+  <text x="236" y="169" text-anchor="middle" class="lbl">有新消息吗？（带完整 HTTP 头）</text>
+  <line x1="374" y1="202" x2="102" y2="202" stroke="#64748b" stroke-width="1.8" marker-end="url(#aS)"/>
+  <text x="236" y="196" text-anchor="middle" class="sm">没有…</text>
+
+  <line x1="98" y1="234" x2="370" y2="234" stroke="#0056b3" stroke-width="1.8" marker-end="url(#aB)"/>
+  <text x="236" y="227" text-anchor="middle" class="lbl">有新消息吗？（再带一遍 HTTP 头）</text>
+  <line x1="374" y1="260" x2="102" y2="260" stroke="#64748b" stroke-width="1.8" marker-end="url(#aS)"/>
+  <text x="236" y="254" text-anchor="middle" class="sm">没有…</text>
+
+  <line x1="98" y1="290" x2="370" y2="290" stroke="#0056b3" stroke-width="1.8" marker-end="url(#aB)"/>
+  <text x="236" y="284" text-anchor="middle" class="lbl">现在有了吗？ → 终于返回新消息</text>
+
+  <text x="236" y="336" text-anchor="middle" class="sm" style="fill:#b91c1c;">痛点：服务器无法主动推送，大量无效轮询浪费带宽与延迟</text>
+
+  <!-- RIGHT: WebSocket -->
+  <rect x="474" y="76" width="420" height="280" rx="12" fill="#f0fdfa" fill-opacity="0.45" stroke="#99f6e4"/>
+  <text x="684" y="104" text-anchor="middle" class="card-hd" fill="#0f766e">WebSocket（一次升级 · 双向全双工长连接）</text>
+
+  <rect x="500" y="122" width="84" height="30" rx="6" fill="#0f766e"/>
+  <text x="542" y="142" text-anchor="middle" class="node">Client</text>
+  <rect x="784" y="122" width="84" height="30" rx="6" fill="#0f766e"/>
+  <text x="826" y="142" text-anchor="middle" class="node">Server</text>
+
+  <line x1="542" y1="152" x2="542" y2="306" stroke="#99f6e4" stroke-width="2"/>
+  <line x1="826" y1="152" x2="826" y2="306" stroke="#99f6e4" stroke-width="2"/>
+
+  <!-- Upgrade handshake -->
+  <line x1="546" y1="176" x2="818" y2="176" stroke="#0056b3" stroke-width="1.8" marker-end="url(#aB)"/>
+  <text x="684" y="169" text-anchor="middle" class="mono">GET /ws · Upgrade: websocket</text>
+  <line x1="822" y1="202" x2="550" y2="202" stroke="#0f766e" stroke-width="1.8" marker-end="url(#aT)"/>
+  <text x="684" y="196" text-anchor="middle" class="mono">101 Switching Protocols（协议升级成功）</text>
+
+  <!-- Bidirectional tunnel -->
+  <rect x="562" y="218" width="244" height="86" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <line x1="582" y1="242" x2="782" y2="242" stroke="#0f766e" stroke-width="2" marker-end="url(#aT)"/>
+  <text x="684" y="236" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">客户端随时发轻量数据帧 →</text>
+  <line x1="786" y1="268" x2="586" y2="268" stroke="#0f766e" stroke-width="2" marker-end="url(#aT)"/>
+  <text x="684" y="262" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">← 服务端有数据立刻主动推送</text>
+  <line x1="786" y1="292" x2="586" y2="292" stroke="#0f766e" stroke-width="2" marker-end="url(#aT)"/>
+  <text x="684" y="287" text-anchor="middle" class="sm">← 持续实时推送（无需重复 HTTP 头）</text>
+
+  <text x="684" y="336" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">优势：极低延迟、极小帧头开销、服务端可随时主动推送</text>
+</svg>

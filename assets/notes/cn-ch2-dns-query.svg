@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="DNS解析流程与递归查询迭代查询示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .box-hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 600; fill: #1e293b; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; fill: #0056b3; font-weight: 700; }
+    </style>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="430" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">DNS 解析全流程：前端递归（托管代办）+ 后端迭代（逐级指路）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">先查本地缓存（浏览器 → 系统 hosts → 路由器）；未命中时触发分级域名解析</text>
+
+  <!-- Left zone: Recursive -->
+  <rect x="26" y="76" width="374" height="292" rx="12" fill="#eff6ff" fill-opacity="0.55" stroke="#bfdbfe"/>
+  <text x="213" y="99" text-anchor="middle" class="lbl" style="fill:#0056b3;font-size:13px;">阶段一：递归查询（你只问一次，坐等最终 IP）</text>
+
+  <!-- Right zone: Iterative -->
+  <rect x="414" y="76" width="480" height="292" rx="12" fill="#fffbeb" fill-opacity="0.55" stroke="#fde68a"/>
+  <text x="654" y="99" text-anchor="middle" class="lbl" style="fill:#b45309;font-size:13px;">阶段二：迭代查询（每一级只给下一站地址，本地 DNS 亲自跑腿）</text>
+
+  <!-- Host Box -->
+  <rect x="44" y="192" width="118" height="68" rx="10" fill="#0056b3"/>
+  <text x="103" y="220" text-anchor="middle" class="box-hd">用户主机</text>
+  <text x="103" y="240" text-anchor="middle" style="font-size:10.5px;fill:#dbeafe;">www.example.com?</text>
+
+  <!-- Local DNS Box -->
+  <rect x="274" y="186" width="158" height="80" rx="10" fill="#1e293b"/>
+  <text x="353" y="216" text-anchor="middle" class="box-hd">本地 DNS 服务器</text>
+  <text x="353" y="236" text-anchor="middle" style="font-size:10.5px;fill:#cbd5e1;">（运营商 / 114 / 8.8.8.8）</text>
+  <text x="353" y="253" text-anchor="middle" style="font-size:10px;fill:#93c5fd;">缓存结果按 TTL 复用</text>
+
+  <!-- Recursive arrows -->
+  <line x1="162" y1="210" x2="268" y2="210" stroke="#0056b3" stroke-width="2" marker-end="url(#arrB)"/>
+  <text x="215" y="201" text-anchor="middle" class="lbl" style="fill:#0056b3;">① 帮我查 IP</text>
+
+  <line x1="274" y1="242" x2="168" y2="242" stroke="#0f766e" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="215" y="260" text-anchor="middle" class="lbl" style="fill:#0f766e;">⑧ 返回 93.184.216.34</text>
+
+  <!-- 3 Hierarchy DNS Servers on Right -->
+  <rect x="688" y="118" width="186" height="58" rx="9" fill="#d97706"/>
+  <text x="781" y="143" text-anchor="middle" class="box-hd">根域名服务器（ . ）</text>
+  <text x="781" y="162" text-anchor="middle" style="font-size:10.5px;fill:#fef3c7;">全球 13 组逻辑根（镜像遍布全球）</text>
+
+  <rect x="688" y="198" width="186" height="58" rx="9" fill="#b45309"/>
+  <text x="781" y="223" text-anchor="middle" class="box-hd">顶级域服务器（TLD）</text>
+  <text x="781" y="242" text-anchor="middle" style="font-size:10.5px;fill:#fef3c7;">管 .com / .cn / .edu.cn</text>
+
+  <rect x="688" y="278" width="186" height="58" rx="9" fill="#0f766e"/>
+  <text x="781" y="303" text-anchor="middle" class="box-hd">权威域名服务器</text>
+  <text x="781" y="322" text-anchor="middle" style="font-size:10.5px;fill:#ccfbf1;">掌握 example.com 最终 A 记录</text>
+
+  <!-- Iterative pairs -->
+  <!-- Pair 1: Root -->
+  <line x1="432" y1="196" x2="682" y2="138" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrO)"/>
+  <text x="556" y="148" text-anchor="middle" class="sm" style="fill:#b45309;font-weight:600;">② 问根：.com 谁管？</text>
+  <line x1="686" y1="156" x2="438" y2="210" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrO)"/>
+  <text x="564" y="177" text-anchor="middle" class="sm">③ 指路：去问 .com TLD</text>
+
+  <!-- Pair 2: TLD -->
+  <line x1="432" y1="222" x2="682" y2="222" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrO)"/>
+  <text x="558" y="215" text-anchor="middle" class="sm" style="fill:#b45309;font-weight:600;">④ 问 .com：example.com 谁管？</text>
+  <line x1="686" y1="238" x2="438" y2="238" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrO)"/>
+  <text x="558" y="253" text-anchor="middle" class="sm">⑤ 指路：去问权威服务器</text>
+
+  <!-- Pair 3: Authoritative -->
+  <line x1="432" y1="252" x2="682" y2="296" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrG)"/>
+  <text x="554" y="290" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">⑥ 问权威：www.example.com IP？</text>
+  <line x1="686" y1="316" x2="438" y2="266" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+  <text x="546" y="324" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">⑦ 返回精准 IP：93.184.216.34</text>
+
+  <!-- Footer -->
+  <rect x="26" y="380" width="868" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="460" y="403" text-anchor="middle" class="sm">
+    <tspan style="font-weight:700;fill:#0f172a;">一句话记忆：</tspan>
+    递归查询像“找跑腿小哥全包代办”，迭代查询像“路人一路给你指下一站路标”；DNS 默认走 <tspan class="mono">UDP 53</tspan> 端口。
+  </text>
+</svg>
