@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="C/S 客户端服务端架构与 P2P 对等架构对比图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .card-hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .node-txt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .client-txt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #475569; }
+      .tag { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 600; fill: #0056b3; }
+    </style>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="420" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">C/S（客户端/服务端）vs P2P（对等网络）架构对比</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">两种最经典的应用层通信组织方式：中心化服务 vs 去中心化互助</text>
+
+  <!-- LEFT CARD: C/S -->
+  <rect x="26" y="76" width="420" height="318" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="236" y="104" text-anchor="middle" class="card-hd" style="fill:#0056b3;">C/S 架构（Client / Server）</text>
+  <text x="236" y="123" text-anchor="middle" class="sm">像“餐厅点餐”：固定门店 24h 营业，顾客主动请求</text>
+
+  <!-- Server Center -->
+  <rect x="176" y="146" width="120" height="52" rx="10" fill="#0056b3"/>
+  <text x="236" y="170" text-anchor="middle" class="node-txt">中心服务器</text>
+  <text x="236" y="187" text-anchor="middle" style="font-family:Consolas,monospace;font-size:10.5px;fill:#bfdbfe;">固定 IP · 永在线</text>
+
+  <!-- Clients -->
+  <rect x="52" y="254" width="96" height="40" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="100" y="279" text-anchor="middle" class="client-txt">客户端 A</text>
+
+  <rect x="188" y="268" width="96" height="40" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="236" y="293" text-anchor="middle" class="client-txt">客户端 B</text>
+
+  <rect x="324" y="254" width="96" height="40" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="372" y="279" text-anchor="middle" class="client-txt">客户端 C</text>
+
+  <!-- C/S Links -->
+  <line x1="122" y1="252" x2="196" y2="202" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrB)"/>
+  <line x1="236" y1="266" x2="236" y2="204" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrB)"/>
+  <line x1="350" y1="252" x2="276" y2="202" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrB)"/>
+
+  <text x="142" y="223" class="tag">请求 / 响应</text>
+  <text x="236" y="338" text-anchor="middle" class="sm">客户端彼此不直接通信 · 数据与权限集中管控</text>
+  <text x="236" y="360" text-anchor="middle" class="sm" style="fill:#0056b3;font-weight:600;">代表：Web 网站（B/S）、微信、网银、API 服务</text>
+  <text x="236" y="380" text-anchor="middle" class="sm" style="fill:#b91c1c;">短板：高并发压力集中，易成 DDoS 攻击目标</text>
+
+  <!-- RIGHT CARD: P2P -->
+  <rect x="474" y="76" width="420" height="318" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="684" y="104" text-anchor="middle" class="card-hd" style="fill:#0f766e;">P2P 架构（Peer-to-Peer）</text>
+  <text x="684" y="123" text-anchor="middle" class="sm">像“学习小组互传笔记”：人人既是消费者又是提供者</text>
+
+  <!-- P2P Mesh Lines -->
+  <line x1="600" y1="176" x2="768" y2="176" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <line x1="600" y1="176" x2="574" y2="274" stroke="#0f766e" stroke-width="1.7"/>
+  <line x1="768" y1="176" x2="794" y2="274" stroke="#0f766e" stroke-width="1.7"/>
+  <line x1="574" y1="274" x2="794" y2="274" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="4 3"/>
+  <line x1="600" y1="176" x2="794" y2="274" stroke="#5eead4" stroke-width="1.5"/>
+  <line x1="768" y1="176" x2="574" y2="274" stroke="#5eead4" stroke-width="1.5"/>
+  <line x1="684" y1="226" x2="600" y2="176" stroke="#0f766e" stroke-width="1.5"/>
+  <line x1="684" y1="226" x2="768" y2="176" stroke="#0f766e" stroke-width="1.5"/>
+  <line x1="684" y1="226" x2="574" y2="274" stroke="#0f766e" stroke-width="1.5"/>
+  <line x1="684" y1="226" x2="794" y2="274" stroke="#0f766e" stroke-width="1.5"/>
+
+  <!-- Peer Nodes -->
+  <g>
+    <circle cx="600" cy="176" r="28" fill="#0f766e"/>
+    <text x="600" y="174" text-anchor="middle" class="node-txt">Peer 1</text>
+    <text x="600" y="189" text-anchor="middle" style="font-size:9.5px;fill:#ccfbf1;">C + S</text>
+
+    <circle cx="768" cy="176" r="28" fill="#0f766e"/>
+    <text x="768" y="174" text-anchor="middle" class="node-txt">Peer 2</text>
+    <text x="768" y="189" text-anchor="middle" style="font-size:9.5px;fill:#ccfbf1;">C + S</text>
+
+    <circle cx="684" cy="226" r="26" fill="#14b8a6"/>
+    <text x="684" y="224" text-anchor="middle" class="node-txt">Peer 3</text>
+    <text x="684" y="239" text-anchor="middle" style="font-size:9.5px;fill:#f0fdfa;">C + S</text>
+
+    <circle cx="574" cy="274" r="28" fill="#0f766e"/>
+    <text x="574" y="272" text-anchor="middle" class="node-txt">Peer 4</text>
+    <text x="574" y="287" text-anchor="middle" style="font-size:9.5px;fill:#ccfbf1;">C + S</text>
+
+    <circle cx="794" cy="274" r="28" fill="#0f766e"/>
+    <text x="794" y="272" text-anchor="middle" class="node-txt">Peer 5</text>
+    <text x="794" y="287" text-anchor="middle" style="font-size:9.5px;fill:#ccfbf1;">C + S</text>
+  </g>
+
+  <text x="684" y="338" text-anchor="middle" class="sm">自扩展性强：新节点加入既消费带宽，也贡献上传带宽</text>
+  <text x="684" y="360" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">代表：BitTorrent（BT 下载）、区块链、P2P 直播加速</text>
+  <text x="684" y="380" text-anchor="middle" class="sm" style="fill:#b91c1c;">短板：节点上下线不稳定、NAT 穿透复杂、安全难管控</text>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="920" height="530" role="img" aria-label="数据封装、解封装与PDU嵌套结构示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .pdu-tag { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 700; fill: #0056b3; }
+      .hdr-txt { font-family: "JetBrains Mono", "PingFang SC", Consolas, sans-serif; font-size: 11px; font-weight: 700; fill: #ffffff; }
+      .data-txt { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; fill: #1e293b; }
+    </style>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="530" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">数据封装（套娃打包）与解封装（逐层拆包）全过程</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">发送方自顶向下逐层加首部，中间设备按需拆到 2/3 层转发，接收方自底向上逐层剥离</text>
+
+  <!-- Sender & Receiver Panels -->
+  <rect x="26" y="74" width="150" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="101" y="96" text-anchor="middle" class="hd" style="fill:#0056b3;">发送方（封装 ↓）</text>
+
+  <rect x="744" y="74" width="150" height="310" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="819" y="96" text-anchor="middle" class="hd" style="fill:#0f766e;">接收方（解封装 ↑）</text>
+
+  <!-- Sender 5 Layers -->
+  <g>
+    <rect x="40" y="110" width="122" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="101" y="135" text-anchor="middle" class="lbl">5. 应用层</text>
+
+    <rect x="40" y="164" width="122" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="101" y="189" text-anchor="middle" class="lbl">4. 传输层</text>
+
+    <rect x="40" y="218" width="122" height="40" rx="6" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="101" y="243" text-anchor="middle" class="lbl">3. 网络层</text>
+
+    <rect x="40" y="272" width="122" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="101" y="297" text-anchor="middle" class="lbl">2. 数据链路层</text>
+
+    <rect x="40" y="326" width="122" height="40" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="101" y="351" text-anchor="middle" class="lbl">1. 物理层</text>
+  </g>
+
+  <!-- Down arrows on sender -->
+  <line x1="101" y1="150" x2="101" y2="162" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <line x1="101" y1="204" x2="101" y2="216" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <line x1="101" y1="258" x2="101" y2="270" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+  <line x1="101" y1="312" x2="101" y2="324" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrBlue)"/>
+
+  <!-- Receiver 5 Layers -->
+  <g>
+    <rect x="758" y="110" width="122" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="819" y="135" text-anchor="middle" class="lbl">5. 应用层</text>
+
+    <rect x="758" y="164" width="122" height="40" rx="6" fill="#e0e7ff" stroke="#4f46e5"/>
+    <text x="819" y="189" text-anchor="middle" class="lbl">4. 传输层</text>
+
+    <rect x="758" y="218" width="122" height="40" rx="6" fill="#ccfbf1" stroke="#0f766e"/>
+    <text x="819" y="243" text-anchor="middle" class="lbl">3. 网络层</text>
+
+    <rect x="758" y="272" width="122" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="819" y="297" text-anchor="middle" class="lbl">2. 数据链路层</text>
+
+    <rect x="758" y="326" width="122" height="40" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+    <text x="819" y="351" text-anchor="middle" class="lbl">1. 物理层</text>
+  </g>
+
+  <!-- Up arrows on receiver -->
+  <line x1="819" y1="326" x2="819" y2="314" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <line x1="819" y1="272" x2="819" y2="260" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <line x1="819" y1="218" x2="819" y2="206" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+  <line x1="819" y1="164" x2="819" y2="152" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrGreen)"/>
+
+  <!-- CENTER: Nested PDU Evolution -->
+  <text x="460" y="94" text-anchor="middle" class="hd">每层 PDU（协议数据单元）逐层套娃结构</text>
+
+  <!-- L5 Message -->
+  <text x="200" y="134" class="pdu-tag">报文 (Message)</text>
+  <rect x="435" y="114" width="190" height="32" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="530" y="135" text-anchor="middle" class="data-txt">应用层数据（如 HTTP 请求）</text>
+
+  <!-- L4 Segment -->
+  <text x="200" y="188" class="pdu-tag" style="fill:#4f46e5;">报文段 (Segment)</text>
+  <rect x="360" y="168" width="75" height="32" rx="5" fill="#4f46e5"/>
+  <text x="397" y="188" text-anchor="middle" class="hdr-txt">TCP 首部</text>
+  <rect x="435" y="168" width="190" height="32" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="530" y="189" text-anchor="middle" class="data-txt">应用层数据</text>
+
+  <!-- L3 Packet -->
+  <text x="200" y="242" class="pdu-tag" style="fill:#0f766e;">分组 / 包 (Packet)</text>
+  <rect x="295" y="222" width="65" height="32" rx="5" fill="#0f766e"/>
+  <text x="327" y="242" text-anchor="middle" class="hdr-txt">IP 首部</text>
+  <rect x="360" y="222" width="75" height="32" rx="2" fill="#4f46e5"/>
+  <text x="397" y="242" text-anchor="middle" class="hdr-txt">TCP 首部</text>
+  <rect x="435" y="222" width="190" height="32" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="530" y="243" text-anchor="middle" class="data-txt">应用层数据</text>
+
+  <!-- L2 Frame -->
+  <text x="200" y="296" class="pdu-tag" style="fill:#b45309;">帧 (Frame)</text>
+  <rect x="230" y="276" width="65" height="32" rx="5" fill="#d97706"/>
+  <text x="262" y="296" text-anchor="middle" class="hdr-txt">MAC 帧头</text>
+  <rect x="295" y="276" width="65" height="32" rx="2" fill="#0f766e"/>
+  <text x="327" y="296" text-anchor="middle" class="hdr-txt">IP 首部</text>
+  <rect x="360" y="276" width="75" height="32" rx="2" fill="#4f46e5"/>
+  <text x="397" y="296" text-anchor="middle" class="hdr-txt">TCP 首部</text>
+  <rect x="435" y="276" width="190" height="32" rx="2" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2"/>
+  <text x="530" y="297" text-anchor="middle" class="data-txt">应用层数据</text>
+  <rect x="625" y="276" width="65" height="32" rx="5" fill="#d97706"/>
+  <text x="657" y="296" text-anchor="middle" class="hdr-txt">FCS 帧尾</text>
+
+  <!-- L1 Bits -->
+  <text x="200" y="350" class="pdu-tag" style="fill:#475569;">比特流 (Bits)</text>
+  <rect x="230" y="330" width="460" height="32" rx="6" fill="#1e293b"/>
+  <text x="460" y="350" text-anchor="middle" class="hdr-txt" style="letter-spacing:1.4px;font-weight:500;">01010101 10110010 00101101 11001010 01101001 10011100 ...</text>
+
+  <!-- Bottom Transmission Path through Switch & Router -->
+  <path d="M 101 384 L 101 446 L 265 446" fill="none" stroke="#0056b3" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Switch Box -->
+  <rect x="270" y="416" width="150" height="60" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="345" y="440" text-anchor="middle" class="lbl" style="fill:#b45309;">二层交换机（Switch）</text>
+  <text x="345" y="460" text-anchor="middle" class="sm">拆到 L2 看 MAC 转发</text>
+
+  <line x1="420" y1="446" x2="495" y2="446" stroke="#0056b3" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Router Box -->
+  <rect x="500" y="416" width="160" height="60" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="580" y="440" text-anchor="middle" class="lbl" style="fill:#0f766e;">三层路由器（Router）</text>
+  <text x="580" y="460" text-anchor="middle" class="sm">拆到 L3 看 IP 选路、换 MAC</text>
+
+  <path d="M 660 446 L 819 446 L 819 388" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Bottom Note -->
+  <text x="460" y="508" text-anchor="middle" class="sub">网安重点：中途每过一台路由器，MAC 帧头都会重新换掉，但端到端的 IP 地址（无 NAT 时）保持不变</text>
+</svg>
