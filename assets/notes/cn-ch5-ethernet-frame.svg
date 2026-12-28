@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" width="920" height="350" role="img" aria-label="Ethernet II标准以太网帧逐字节结构与802.1Q VLAN标签插入位置图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .cell-w { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .cell-d { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .mono-w { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #fef3c7; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="920" height="350" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">标准以太网帧（Ethernet II）结构与 802.1Q VLAN 标签位置</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">常规帧长范围：64 ~ 1518 字节（启用 802.1Q 标签后最大 1522 字节）</text>
+
+  <!-- Main Frame Bar -->
+  <rect x="30" y="88" width="150" height="68" rx="7" fill="#d97706"/>
+  <text x="105" y="116" text-anchor="middle" class="cell-w">目的 MAC</text>
+  <text x="105" y="138" text-anchor="middle" class="mono-w">6 字节（放最前）</text>
+
+  <rect x="184" y="88" width="144" height="68" rx="4" fill="#b45309"/>
+  <text x="256" y="116" text-anchor="middle" class="cell-w">源 MAC</text>
+  <text x="256" y="138" text-anchor="middle" class="mono-w">6 字节</text>
+
+  <rect x="332" y="88" width="136" height="68" rx="4" fill="#0056b3"/>
+  <text x="400" y="116" text-anchor="middle" class="cell-w">Type（类型）</text>
+  <text x="400" y="138" text-anchor="middle" style="font-family:Consolas,monospace;font-size:11px;fill:#dbeafe;">2 字节 (0x0800)</text>
+
+  <rect x="472" y="88" width="302" height="68" rx="4" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+  <text x="623" y="116" text-anchor="middle" class="cell-d" style="fill:#1e3a8a;">数据载荷 Payload（IP 数据包 / ARP 报文）</text>
+  <text x="623" y="139" text-anchor="middle" class="mono" fill="#0056b3">46 ~ 1500 字节（MTU = 1500）</text>
+
+  <rect x="778" y="88" width="112" height="68" rx="7" fill="#475569"/>
+  <text x="834" y="116" text-anchor="middle" class="cell-w">FCS 帧尾</text>
+  <text x="834" y="138" text-anchor="middle" style="font-family:Consolas,monospace;font-size:11px;fill:#e2e8f0;">4 字节 CRC-32</text>
+
+  <!-- Header Bracket (14B) -->
+  <path d="M 30 74 L 30 82 L 468 82 L 468 74" fill="none" stroke="#b45309" stroke-width="1.6"/>
+  <text x="249" y="72" text-anchor="middle" class="sm" style="fill:#b45309;font-weight:700;">以太网帧头（14 字节）</text>
+
+  <!-- 802.1Q VLAN Tag Insertion Callout -->
+  <line x1="330" y1="158" x2="330" y2="206" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="330" cy="158" r="4.5" fill="#0f766e"/>
+
+  <rect x="128" y="206" width="404" height="58" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="330" y="228" text-anchor="middle" class="cell-d" style="fill:#0f766e;font-size:12px;">Trunk 口启用 VLAN 时，在此处插入 4 字节 802.1Q Tag</text>
+  <text x="330" y="250" text-anchor="middle" class="mono" fill="#115e59">[ TPID: 0x8100 (2B) | PRI(3b) | DEI(1b) | VLAN ID (12 bit: 1~4094) ]</text>
+
+  <!-- Common EtherType Reference Box -->
+  <rect x="556" y="206" width="334" height="58" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="723" y="227" text-anchor="middle" class="cell-d" style="font-size:12px;">常见 EtherType 十六进制速查</text>
+  <text x="723" y="249" text-anchor="middle" class="mono" fill="#0056b3">0x0800 IPv4 · 0x0806 ARP · 0x86DD IPv6</text>
+
+  <!-- Footer Golden Numbers -->
+  <rect x="30" y="284" width="860" height="46" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="460" y="304" text-anchor="middle" class="sm" style="fill:#0056b3;font-weight:700;">两个黄金数字：最大载荷 MTU = 1500B（决定 TCP MSS = 1500 - 20 - 20 = 1460B）</text>
+  <text x="460" y="322" text-anchor="middle" class="sm">最小帧长 = 64B（14B 帧头 + 46B 最小载荷 + 4B FCS；数据不足 46B 时自动补 0 Padding）</text>
+</svg>
