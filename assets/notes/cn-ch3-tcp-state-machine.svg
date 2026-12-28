@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="TCP状态机核心流转图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .st { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .stw { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="380" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">TCP 状态机核心流转全景（蓝线：主动方 · 绿线：被动方）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">运维与安全排障高频状态：SYN_RCVD（防洪水）、CLOSE_WAIT（查代码泄漏）、TIME_WAIT（查端口复用）</text>
+
+  <!-- Top Track: Client (Active Open -> Active Close) -->
+  <text x="40" y="96" class="lbl" style="fill:#0056b3;font-size:12.5px;">主动建连 / 主动关闭路径（通常是客户端）</text>
+
+  <rect x="34" y="110" width="90" height="40" rx="8" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="79" y="135" text-anchor="middle" class="st">CLOSED</text>
+
+  <line x1="124" y1="130" x2="176" y2="130" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="150" y="122" text-anchor="middle" class="sm">发 SYN</text>
+
+  <rect x="182" y="110" width="106" height="40" rx="8" fill="#dbeafe" stroke="#0056b3" stroke-width="1.5"/>
+  <text x="235" y="135" text-anchor="middle" class="st" fill="#0056b3">SYN_SENT</text>
+
+  <line x1="288" y1="130" x2="366" y2="180" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="346" y="148" text-anchor="middle" class="sm">收 SYN+ACK / 回 ACK</text>
+
+  <!-- Center Hub: ESTABLISHED -->
+  <rect x="370" y="168" width="166" height="46" rx="10" fill="#15803d"/>
+  <text x="453" y="191" text-anchor="middle" class="stw">ESTABLISHED</text>
+  <text x="453" y="206" text-anchor="middle" style="font-size:10px;fill:#dcfce7;">双向正常传输数据</text>
+
+  <!-- Active Close Branch (Top Right) -->
+  <line x1="536" y1="178" x2="584" y2="136" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="548" y="146" text-anchor="middle" class="sm">发 FIN</text>
+
+  <rect x="588" y="110" width="106" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="641" y="135" text-anchor="middle" class="st" fill="#b45309">FIN_WAIT_1</text>
+
+  <line x1="694" y1="130" x2="736" y2="130" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="715" y="122" text-anchor="middle" class="sm">收 ACK</text>
+
+  <rect x="742" y="110" width="110" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="797" y="135" text-anchor="middle" class="st" fill="#b45309">FIN_WAIT_2</text>
+
+  <line x1="797" y1="150" x2="797" y2="196" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="846" y="177" text-anchor="middle" class="sm">收 FIN / 回 ACK</text>
+
+  <rect x="742" y="202" width="110" height="44" rx="8" fill="#0056b3"/>
+  <text x="797" y="222" text-anchor="middle" class="stw" style="font-size:11.5px;">TIME_WAIT</text>
+  <text x="797" y="238" text-anchor="middle" style="font-size:10px;fill:#dbeafe;">等 2MSL → CLOSED</text>
+
+  <!-- Bottom Track: Server (Passive Open -> Passive Close) -->
+  <text x="40" y="242" class="lbl" style="fill:#0f766e;font-size:12.5px;">被动监听 / 被动关闭路径（通常是服务端）</text>
+
+  <rect x="34" y="256" width="90" height="40" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="79" y="281" text-anchor="middle" class="st" fill="#0f766e">LISTEN</text>
+
+  <line x1="124" y1="276" x2="176" y2="276" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+  <text x="150" y="268" text-anchor="middle" class="sm">收 SYN</text>
+
+  <rect x="182" y="256" width="106" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="235" y="281" text-anchor="middle" class="st" fill="#991b1b">SYN_RCVD</text>
+
+  <line x1="288" y1="276" x2="366" y2="206" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+  <text x="346" y="256" text-anchor="middle" class="sm">收最后 ACK</text>
+
+  <!-- Passive Close Branch (Bottom Right) -->
+  <line x1="536" y1="206" x2="584" y2="262" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+  <text x="536" y="252" text-anchor="middle" class="sm">收 FIN / 回 ACK</text>
+
+  <rect x="588" y="256" width="114" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="645" y="281" text-anchor="middle" class="st" fill="#991b1b">CLOSE_WAIT</text>
+
+  <line x1="702" y1="276" x2="740" y2="276" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+  <text x="721" y="268" text-anchor="middle" class="sm">发 FIN</text>
+
+  <rect x="746" y="256" width="106" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="799" y="281" text-anchor="middle" class="st" fill="#b45309">LAST_ACK</text>
+  <text x="799" y="311" text-anchor="middle" class="sm">收 ACK → CLOSED</text>
+
+  <!-- Footer callout -->
+  <rect x="34" y="328" width="852" height="36" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="460" y="351" text-anchor="middle" class="sm">
+    <tspan style="font-weight:700;fill:#991b1b;">排障口诀：</tspan>
+    线上看到满屏 <tspan class="st" fill="#991b1b">CLOSE_WAIT</tspan> → 查我方代码忘关 Socket；满屏 <tspan class="st" fill="#991b1b">SYN_RCVD</tspan> → 查 SYN Flood 攻击；满屏 <tspan class="st" fill="#0056b3">TIME_WAIT</tspan> → 改长连接/连接池
+  </text>
+</svg>

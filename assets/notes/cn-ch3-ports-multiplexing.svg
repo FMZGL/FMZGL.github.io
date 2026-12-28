@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 370" width="920" height="370" role="img" aria-label="传输层端口与多路复用分用示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="370" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">端口与多路复用 / 分用：一台电脑如何同时跑几十个网络程序？</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">IP 地址找到“哪栋楼（主机）”，端口号找到“楼里哪间房（具体进程）”</text>
+
+  <!-- Left Host -->
+  <rect x="26" y="76" width="276" height="224" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="164" y="100" text-anchor="middle" class="hd" fill="#0056b3">发送主机（多路复用 · 合流）</text>
+  <text x="164" y="117" text-anchor="middle" class="mono" fill="#64748b">IP: 192.168.1.10</text>
+
+  <rect x="44" y="132" width="136" height="38" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="112" y="155" text-anchor="middle" class="lbl">浏览器 :51201</text>
+
+  <rect x="44" y="182" width="136" height="38" rx="7" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="112" y="205" text-anchor="middle" class="lbl">SSH 终端 :51202</text>
+
+  <rect x="44" y="232" width="136" height="38" rx="7" fill="#fef3c7" stroke="#d97706"/>
+  <text x="112" y="255" text-anchor="middle" class="lbl">DNS 查询 :51203</text>
+
+  <rect x="210" y="156" width="76" height="90" rx="8" fill="#0056b3"/>
+  <text x="248" y="196" text-anchor="middle" class="wtxt">传输层</text>
+  <text x="248" y="215" text-anchor="middle" style="font-size:10px;fill:#dbeafe;">贴上端口号</text>
+  <text x="248" y="230" text-anchor="middle" style="font-size:10px;fill:#dbeafe;">复用同一网卡</text>
+
+  <line x1="180" y1="151" x2="206" y2="178" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+  <line x1="180" y1="201" x2="206" y2="201" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+  <line x1="180" y1="251" x2="206" y2="224" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <!-- Middle Network Pipe -->
+  <rect x="336" y="168" width="248" height="66" rx="10" fill="#1e293b"/>
+  <text x="460" y="195" text-anchor="middle" class="wtxt">同一条 IP 网络通道</text>
+  <text x="460" y="216" text-anchor="middle" style="font-family:Consolas,monospace;font-size:11px;fill:#93c5fd;">[TCP:443] [TCP:22] [UDP:53]</text>
+
+  <line x1="286" y1="201" x2="330" y2="201" stroke="#0056b3" stroke-width="2.2" marker-end="url(#ab)"/>
+  <line x1="584" y1="201" x2="628" y2="201" stroke="#0f766e" stroke-width="2.2" marker-end="url(#at)"/>
+
+  <!-- Right Host -->
+  <rect x="618" y="76" width="276" height="224" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="756" y="100" text-anchor="middle" class="hd" fill="#0f766e">目标服务器（多路分用 · 分流）</text>
+  <text x="756" y="117" text-anchor="middle" class="mono" fill="#64748b">IP: 93.184.216.34</text>
+
+  <rect x="634" y="156" width="76" height="90" rx="8" fill="#0f766e"/>
+  <text x="672" y="196" text-anchor="middle" class="wtxt">传输层</text>
+  <text x="672" y="215" text-anchor="middle" style="font-size:10px;fill:#ccfbf1;">看目的端口</text>
+  <text x="672" y="230" text-anchor="middle" style="font-size:10px;fill:#ccfbf1;">派发给进程</text>
+
+  <rect x="740" y="132" width="136" height="38" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="808" y="155" text-anchor="middle" class="lbl">Nginx (TCP :443)</text>
+
+  <rect x="740" y="182" width="136" height="38" rx="7" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="808" y="205" text-anchor="middle" class="lbl">sshd (TCP :22)</text>
+
+  <rect x="740" y="232" width="136" height="38" rx="7" fill="#fef3c7" stroke="#d97706"/>
+  <text x="808" y="255" text-anchor="middle" class="lbl">DNS (UDP :53)</text>
+
+  <line x1="710" y1="178" x2="736" y2="151" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+  <line x1="710" y1="201" x2="736" y2="201" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+  <line x1="710" y1="224" x2="736" y2="251" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+
+  <!-- Footer Four-Tuple Box -->
+  <rect x="26" y="314" width="868" height="40" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="460" y="339" text-anchor="middle" class="sm">
+    <tspan style="font-weight:700;fill:#0056b3;">核心概念：</tspan>
+    一条 TCP 连接由<tspan style="font-weight:700;fill:#0f172a;">四元组 (源IP, 源端口, 目的IP, 目的端口)</tspan> 唯一确定，因此单台服务器一个 443 端口可同时服务数十万并发客户端！
+  </text>
+</svg>
