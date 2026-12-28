@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460" role="img" aria-label="路由表最长前缀匹配与NAT端口地址转换示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 14px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #1e293b; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="460" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">路由表“最长前缀匹配”与 NAT（NAPT）端口地址转换</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">上半部看路由器如何精准选路，下半部看内网多台设备如何共享同一个公网 IP</text>
+
+  <!-- TOP PANEL: Longest Prefix Match -->
+  <rect x="26" y="72" width="868" height="162" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="96" class="hd" fill="#0056b3">① 路由表查表原则：最长前缀匹配（谁写得越精确，听谁的）</text>
+
+  <!-- Incoming Packet -->
+  <rect x="46" y="114" width="186" height="96" rx="9" fill="#0056b3"/>
+  <text x="139" y="144" text-anchor="middle" class="wtxt">待转发 IP 数据包</text>
+  <text x="139" y="168" text-anchor="middle" style="font-family:Consolas,monospace;font-size:12px;fill:#dbeafe;font-weight:700;">目的 IP: 10.1.2.88</text>
+  <text x="139" y="190" text-anchor="middle" style="font-size:11px;fill:#bfdbfe;">三条路由同时命中 → 选最长的！</text>
+
+  <line x1="232" y1="162" x2="278" y2="162" stroke="#0056b3" stroke-width="2" marker-end="url(#arrB)"/>
+
+  <!-- Routing Table Rows -->
+  <rect x="284" y="110" width="586" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="300" y="130" class="mono">0.0.0.0 / 0</text>
+  <text x="470" y="130" class="sm">默认兜底路由（匹配 0 位）</text>
+  <text x="720" y="130" class="sm">→ 接口 eth0（次选）</text>
+
+  <rect x="284" y="148" width="586" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="300" y="168" class="mono">10.1.0.0 / 16</text>
+  <text x="470" y="168" class="sm">命中前 16 位</text>
+  <text x="720" y="168" class="sm">→ 接口 eth1（次选）</text>
+
+  <rect x="284" y="186" width="586" height="34" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="300" y="207" class="mono" style="fill:#0f766e;">10.1.2.0 / 24</text>
+  <text x="470" y="207" class="lbl" style="fill:#0f766e;">命中前 24 位（前缀最长 ✓ 胜出）</text>
+  <text x="720" y="207" class="lbl" style="fill:#0f766e;">→ 转发至 eth2</text>
+
+  <!-- BOTTOM PANEL: NAT / NAPT -->
+  <rect x="26" y="250" width="868" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="46" y="274" class="hd" fill="#0f766e">② NAT / NAPT（端口地址转换）：全宿舍共用 1 个公网 IP 上网的秘密</text>
+
+  <!-- Private Hosts -->
+  <rect x="46" y="294" width="180" height="44" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="136" y="313" text-anchor="middle" class="lbl">内网主机 A</text>
+  <text x="136" y="330" text-anchor="middle" class="mono" style="fill:#0056b3;">192.168.1.10 : 50001</text>
+
+  <rect x="46" y="356" width="180" height="44" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="136" y="375" text-anchor="middle" class="lbl">内网主机 B</text>
+  <text x="136" y="392" text-anchor="middle" class="mono" style="fill:#0056b3;">192.168.1.20 : 50001</text>
+
+  <!-- Arrows to NAT Router -->
+  <line x1="226" y1="316" x2="296" y2="334" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrB)"/>
+  <line x1="226" y1="378" x2="296" y2="360" stroke="#0056b3" stroke-width="1.8" marker-end="url(#arrB)"/>
+
+  <!-- NAT Router with Mapping Table -->
+  <rect x="302" y="290" width="334" height="122" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="302" y="290" width="334" height="28" rx="9" fill="#0f766e"/>
+  <text x="469" y="309" text-anchor="middle" class="wtxt" style="font-size:12px;">NAT 路由器（公网 IP：203.0.113.5）映射表</text>
+
+  <text x="316" y="338" class="sm" style="font-weight:700;">内网地址 : 端口</text>
+  <text x="492" y="338" class="sm" style="font-weight:700;">转换后公网 : 端口</text>
+  <line x1="314" y1="345" x2="624" y2="345" stroke="#e2e8f0"/>
+
+  <text x="316" y="366" class="mono">192.168.1.10:50001</text>
+  <text x="466" y="366" class="sm">↔</text>
+  <text x="490" y="366" class="mono" style="fill:#0f766e;">203.0.113.5:40001</text>
+
+  <text x="316" y="392" class="mono">192.168.1.20:50001</text>
+  <text x="466" y="392" class="sm">↔</text>
+  <text x="490" y="392" class="mono" style="fill:#0f766e;">203.0.113.5:40002</text>
+
+  <!-- Arrow to Public Server -->
+  <line x1="636" y1="348" x2="704" y2="348" stroke="#0f766e" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="670" y="338" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">公网</text>
+
+  <!-- Public Server -->
+  <rect x="710" y="314" width="160" height="70" rx="9" fill="#1e293b"/>
+  <text x="790" y="342" text-anchor="middle" class="wtxt">公网目标服务器</text>
+  <text x="790" y="364" text-anchor="middle" style="font-family:Consolas,monospace;font-size:11.5px;fill:#93c5fd;">93.184.216.34 : 443</text>
+
+  <text x="460" y="430" text-anchor="middle" class="sm">回包抵达 203.0.113.5:40001 或 :40002 时，路由器按端口号查表精准还原给 A 或 B，彼此互不串线</text>
+</svg>

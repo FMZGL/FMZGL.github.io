@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="IPv4与IPv6核心特性与首部结构对比示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700; }
+      .cell { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 600; fill: #1e293b; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="920" height="380" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">IPv4 vs IPv6：为什么必须换代？首部设计瘦身了哪些地方？</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">IPv6 不仅把地址从 32 位暴涨到 128 位，还给路由器大幅减负（固定 40 字节极简首部）</text>
+
+  <!-- LEFT: IPv4 Header -->
+  <rect x="26" y="76" width="420" height="282" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="236" y="103" text-anchor="middle" class="hd" fill="#0056b3">IPv4 首部（20 ~ 60 字节 · 长度可变）</text>
+  <text x="236" y="122" text-anchor="middle" class="mono" fill="#475569">32 位地址 ≈ 43 亿个（如 192.168.1.1）</text>
+
+  <!-- IPv4 rows -->
+  <rect x="46" y="136" width="95" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="93" y="155" text-anchor="middle" class="cell">版本/首部长</text>
+  <rect x="143" y="136" width="95" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="190" y="155" text-anchor="middle" class="cell">区分服务</text>
+  <rect x="240" y="136" width="186" height="30" rx="4" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="333" y="155" text-anchor="middle" class="cell">总长度（16 bit）</text>
+
+  <rect x="46" y="170" width="188" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="140" y="189" text-anchor="middle" class="cell" style="fill:#991b1b;">标识（用于分片）</text>
+  <rect x="236" y="170" width="190" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="331" y="189" text-anchor="middle" class="cell" style="fill:#991b1b;">标志 + 片偏移（中间可分片）</text>
+
+  <rect x="46" y="204" width="95" height="30" rx="4" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="93" y="223" text-anchor="middle" class="cell">TTL</text>
+  <rect x="143" y="204" width="95" height="30" rx="4" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="190" y="223" text-anchor="middle" class="cell">上层协议号</text>
+  <rect x="240" y="204" width="186" height="30" rx="4" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="333" y="223" text-anchor="middle" class="cell" style="fill:#991b1b;">首部校验和（每跳都要重算）</text>
+
+  <rect x="46" y="238" width="188" height="32" rx="4" fill="#0056b3"/>
+  <text x="140" y="259" text-anchor="middle" class="cell" style="fill:#ffffff;">源 IPv4 地址（32 bit）</text>
+  <rect x="238" y="238" width="188" height="32" rx="4" fill="#0056b3"/>
+  <text x="332" y="259" text-anchor="middle" class="cell" style="fill:#ffffff;">目的 IPv4 地址（32 bit）</text>
+
+  <rect x="46" y="274" width="380" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="236" y="291" text-anchor="middle" class="sm">可选字段 Options + 填充（导致首部长度不固定）</text>
+
+  <text x="236" y="324" text-anchor="middle" class="sm" style="fill:#991b1b;">红色字段在 IPv6 中被果断精简移除，大幅提升转发效率</text>
+  <text x="236" y="344" text-anchor="middle" class="sm">地址枯竭 → 高度依赖 NAT 续命</text>
+
+  <!-- RIGHT: IPv6 Header -->
+  <rect x="474" y="76" width="420" height="282" rx="12" fill="#f0fdfa" fill-opacity="0.45" stroke="#99f6e4"/>
+  <text x="684" y="103" text-anchor="middle" class="hd" fill="#0f766e">IPv6 基本首部（固定 40 字节 · 极简高速）</text>
+  <text x="684" y="122" text-anchor="middle" class="mono" fill="#0f766e">128 位地址 ≈ 3.4 × 10³⁸ 个（如 2001:db8::1）</text>
+
+  <!-- IPv6 rows -->
+  <rect x="494" y="136" width="80" height="32" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="534" y="156" text-anchor="middle" class="cell">版本 (6)</text>
+  <rect x="576" y="136" width="110" height="32" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="631" y="156" text-anchor="middle" class="cell">通信量类</text>
+  <rect x="688" y="136" width="186" height="32" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="781" y="156" text-anchor="middle" class="cell">流标签（Flow Label）</text>
+
+  <rect x="494" y="172" width="164" height="32" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="576" y="192" text-anchor="middle" class="cell">有效载荷长度</text>
+  <rect x="660" y="172" width="110" height="32" rx="4" fill="#ccfbf1" stroke="#5eead4"/>
+  <text x="715" y="192" text-anchor="middle" class="cell">下一个首部</text>
+  <rect x="772" y="172" width="102" height="32" rx="4" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="823" y="192" text-anchor="middle" class="cell">跳数限制</text>
+
+  <rect x="494" y="208" width="380" height="40" rx="5" fill="#0f766e"/>
+  <text x="684" y="233" text-anchor="middle" class="cell" style="fill:#ffffff;font-size:12.5px;">源 IPv6 地址（128 bit = 16 字节）</text>
+
+  <rect x="494" y="252" width="380" height="40" rx="5" fill="#0f766e"/>
+  <text x="684" y="277" text-anchor="middle" class="cell" style="fill:#ffffff;font-size:12.5px;">目的 IPv6 地址（128 bit = 16 字节）</text>
+
+  <text x="684" y="320" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:600;">✓ 取消首部校验和 · 取消路由器中间分片 · 支持扩展首部链</text>
+  <text x="684" y="342" text-anchor="middle" class="sm">✓ 地址管够（不再需要 NAT）· 支持 SLAAC 即插即用自动配地址</text>
+</svg>

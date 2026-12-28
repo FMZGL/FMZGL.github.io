@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="IPv4地址结构、子网掩码与CIDR子网划分示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; font-weight: 700; }
+      .mono-sm { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="920" height="430" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">IPv4 地址结构与 CIDR 子网划分（以 192.168.10.25/24 为例）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">32 位二进制 = 网络前缀（决定在哪个小区）+ 主机号（决定小区里哪一户）</text>
+
+  <!-- Top Card: Bitwise Structure -->
+  <rect x="28" y="74" width="864" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <!-- Network Prefix Block (24 bits) -->
+  <rect x="48" y="96" width="540" height="58" rx="9" fill="#dbeafe" stroke="#0056b3" stroke-width="1.8"/>
+  <text x="318" y="120" text-anchor="middle" class="hd" style="fill:#0056b3;">网络前缀（前 24 位 · 掩码全为 1）</text>
+  <text x="318" y="142" text-anchor="middle" class="mono" style="fill:#1e3a8a;">192 . 168 . 10   (11000000.10101000.00001010)</text>
+
+  <!-- Host ID Block (8 bits) -->
+  <rect x="598" y="96" width="274" height="58" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <text x="735" y="120" text-anchor="middle" class="hd" style="fill:#0f766e;">主机号（后 8 位 · 掩码为 0）</text>
+  <text x="735" y="142" text-anchor="middle" class="mono" style="fill:#115e59;">. 25   (00011001)</text>
+
+  <!-- Derived 3 badges -->
+  <rect x="48" y="172" width="252" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="174" y="194" text-anchor="middle" class="lbl" style="fill:#0056b3;">网络地址（主机位全 0 · 不可分配）</text>
+  <text x="174" y="216" text-anchor="middle" class="mono-sm" style="fill:#0f172a;">192.168.10.0</text>
+
+  <rect x="318" y="172" width="286" height="56" rx="8" fill="#ffffff" stroke="#5eead4"/>
+  <text x="461" y="194" text-anchor="middle" class="lbl" style="fill:#0f766e;">可用主机范围（2⁸ - 2 = 254 台）</text>
+  <text x="461" y="216" text-anchor="middle" class="mono-sm" style="fill:#0f172a;">192.168.10.1  ~  192.168.10.254</text>
+
+  <rect x="622" y="172" width="250" height="56" rx="8" fill="#ffffff" stroke="#fcd34d"/>
+  <text x="747" y="194" text-anchor="middle" class="lbl" style="fill:#b45309;">广播地址（主机位全 1 · 不可分配）</text>
+  <text x="747" y="216" text-anchor="middle" class="mono-sm" style="fill:#0f172a;">192.168.10.255</text>
+
+  <!-- Bottom Card: Subnetting Split (/24 -> two /25) -->
+  <rect x="28" y="264" width="864" height="144" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460" y="290" text-anchor="middle" class="hd">子网划分直觉：从主机号“借 1 位”给网络号，把一个 /24 拆成两个 /25</text>
+
+  <!-- Left Subnet -->
+  <rect x="48" y="308" width="398" height="82" rx="9" fill="#ffffff" stroke="#0056b3" stroke-width="1.5"/>
+  <text x="247" y="331" text-anchor="middle" class="mono" style="fill:#0056b3;">子网 A：192.168.10.0 / 25（借位 = 0）</text>
+  <text x="247" y="354" text-anchor="middle" class="sm">掩码：255.255.255.128 · 可用主机：2⁷ - 2 = 126 台</text>
+  <text x="247" y="376" text-anchor="middle" class="mono-sm" style="fill:#334155;">范围：.1 ~ .126（网络 .0 / 广播 .127）</text>
+
+  <!-- Right Subnet -->
+  <rect x="474" y="308" width="398" height="82" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="673" y="331" text-anchor="middle" class="mono" style="fill:#0f766e;">子网 B：192.168.10.128 / 25（借位 = 1）</text>
+  <text x="673" y="354" text-anchor="middle" class="sm">掩码：255.255.255.128 · 可用主机：2⁷ - 2 = 126 台</text>
+  <text x="673" y="376" text-anchor="middle" class="mono-sm" style="fill:#334155;">范围：.129 ~ .254（网络 .128 / 广播 .255）</text>
+</svg>
