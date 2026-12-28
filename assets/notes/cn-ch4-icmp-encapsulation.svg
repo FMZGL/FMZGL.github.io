@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500" role="img" aria-label="ICMP报文从上到下逐层封装结构示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .layer-lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; font-weight: 700; }
+      .cell-w { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+      .cell-d { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .mono-w { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #e2e8f0; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+    </style>
+    <marker id="arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="500" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">ICMP 报文从上到下逐层封装结构图（以 ping Echo Request 为例）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">关键特征：跳过传输层（无 TCP / UDP 首部，无端口号），直接封装在 IPv4 数据包载荷中</text>
+
+  <!-- Skipped L5/L4 Notice Banner -->
+  <rect x="28" y="72" width="864" height="32" rx="7" fill="#fef2f2" stroke="#fecaca" stroke-dasharray="5 3"/>
+  <text x="460" y="92" text-anchor="middle" class="sm" style="fill:#991b1b;font-weight:700;">✕ 不经过 L5 应用层 与 L4 传输层（没有 TCP/UDP 首部，因此 ICMP 没有“端口号”概念）</text>
+
+  <!-- ROW 1: ICMP Message Detail -->
+  <text x="34" y="138" class="layer-lbl" fill="#4f46e5">ICMP 报文</text>
+  <text x="34" y="156" class="sm">（网络层控制协议）</text>
+
+  <rect x="176" y="118" width="110" height="50" rx="6" fill="#4f46e5"/>
+  <text x="231" y="140" text-anchor="middle" class="cell-w">Type（8 bit）</text>
+  <text x="231" y="157" text-anchor="middle" class="mono-w">8 (Echo Req)</text>
+
+  <rect x="288" y="118" width="104" height="50" rx="6" fill="#4f46e5"/>
+  <text x="340" y="140" text-anchor="middle" class="cell-w">Code（8 bit）</text>
+  <text x="340" y="157" text-anchor="middle" class="mono-w">0</text>
+
+  <rect x="394" y="118" width="134" height="50" rx="6" fill="#6366f1"/>
+  <text x="461" y="140" text-anchor="middle" class="cell-w">Checksum（16 bit）</text>
+  <text x="461" y="157" text-anchor="middle" class="mono-w">ICMP 报文校验和</text>
+
+  <rect x="530" y="118" width="150" height="50" rx="6" fill="#6366f1"/>
+  <text x="605" y="140" text-anchor="middle" class="cell-w">ID + Seq（32 bit）</text>
+  <text x="605" y="157" text-anchor="middle" class="mono-w">标识符 / 序列号</text>
+
+  <rect x="682" y="118" width="210" height="50" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="787" y="140" text-anchor="middle" class="cell-d" style="fill:#3730a3;">Data（可选数据载荷）</text>
+  <text x="787" y="157" text-anchor="middle" class="sm" style="fill:#4338ca;">时间戳 / 填充字节（隧道藏身处）</text>
+
+  <!-- Bracket showing ICMP Header (8B) -->
+  <path d="M 176 173 L 176 179 L 680 179 L 680 173" fill="none" stroke="#4f46e5" stroke-width="1.4"/>
+  <text x="428" y="193" text-anchor="middle" class="sm" style="fill:#4f46e5;font-weight:600;">ICMP 首部（共 8 字节）</text>
+
+  <!-- Down Arrow 1 -->
+  <line x1="530" y1="196" x2="530" y2="214" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrD)"/>
+
+  <!-- ROW 2: L3 IPv4 Packet -->
+  <text x="34" y="242" class="layer-lbl" fill="#0f766e">L3 网络层</text>
+  <text x="34" y="260" class="sm">封装为 IP 数据包</text>
+
+  <rect x="176" y="220" width="240" height="54" rx="6" fill="#0f766e"/>
+  <text x="296" y="242" text-anchor="middle" class="cell-w">IPv4 首部（20 字节）</text>
+  <text x="296" y="261" text-anchor="middle" class="mono-w" style="fill:#fef08a;">源IP | 目的IP | TTL | Protocol=1</text>
+
+  <rect x="418" y="220" width="246" height="54" rx="4" fill="#4f46e5"/>
+  <text x="541" y="243" text-anchor="middle" class="cell-w">ICMP 首部（8 字节）</text>
+  <text x="541" y="261" text-anchor="middle" class="mono-w">Type / Code / Checksum / ID / Seq</text>
+
+  <rect x="666" y="220" width="226" height="54" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="779" y="251" text-anchor="middle" class="cell-d" style="fill:#3730a3;">ICMP Data（载荷）</text>
+
+  <!-- Protocol=1 hint -->
+  <text x="296" y="290" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">↑ Protocol=1 声明内部是 ICMP（TCP=6, UDP=17）</text>
+
+  <!-- Down Arrow 2 -->
+  <line x1="530" y1="278" x2="530" y2="306" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrD)"/>
+
+  <!-- ROW 3: L2 Ethernet Frame -->
+  <text x="34" y="336" class="layer-lbl" fill="#b45309">L2 数据链路层</text>
+  <text x="34" y="354" class="sm">封装为以太网帧</text>
+
+  <rect x="176" y="312" width="166" height="54" rx="6" fill="#d97706"/>
+  <text x="259" y="334" text-anchor="middle" class="cell-w">以太网帧头（14B）</text>
+  <text x="259" y="353" text-anchor="middle" class="mono-w">MAC | Type=0x0800</text>
+
+  <rect x="344" y="312" width="146" height="54" rx="2" fill="#0f766e"/>
+  <text x="417" y="335" text-anchor="middle" class="cell-w">IPv4 首部（20B）</text>
+  <text x="417" y="353" text-anchor="middle" class="mono-w">Protocol=1</text>
+
+  <rect x="492" y="312" width="146" height="54" rx="2" fill="#4f46e5"/>
+  <text x="565" y="343" text-anchor="middle" class="cell-w">ICMP 首部（8B）</text>
+
+  <rect x="640" y="312" width="150" height="54" rx="2" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2"/>
+  <text x="715" y="343" text-anchor="middle" class="cell-d" style="fill:#3730a3;">ICMP Data</text>
+
+  <rect x="792" y="312" width="100" height="54" rx="6" fill="#d97706"/>
+  <text x="842" y="335" text-anchor="middle" class="cell-w">FCS 帧尾</text>
+  <text x="842" y="353" text-anchor="middle" class="mono-w">4B 校验码</text>
+
+  <!-- Down Arrow 3 -->
+  <line x1="530" y1="368" x2="530" y2="394" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrD)"/>
+
+  <!-- ROW 4: L1 Physical Bits -->
+  <text x="34" y="422" class="layer-lbl" fill="#475569">L1 物理层</text>
+  <text x="34" y="440" class="sm">转为比特流发送</text>
+
+  <rect x="176" y="400" width="716" height="42" rx="8" fill="#1e293b"/>
+  <text x="534" y="425" text-anchor="middle" class="mono-w" style="font-size:12px;letter-spacing:1.4px;">01010101 10110010 00101101 11001010 ...（网线电信号 / 光纤光脉冲 / Wi-Fi 无线电波）</text>
+
+  <!-- Footer -->
+  <rect x="28" y="454" width="864" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="460" y="476" text-anchor="middle" class="sm">
+    <tspan style="font-weight:700;fill:#0f172a;">Wireshark 对照：</tspan>
+    抓包点开一条 ping 流量，展开层次正是 <tspan class="mono" fill="#0056b3">Frame → Ethernet II (0x0800) → IPv4 (Protocol: 1) → ICMP</tspan>，中间没有 TCP/UDP 层！
+  </text>
+</svg>
