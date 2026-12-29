@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 450" width="920" height="450" role="img" aria-label="Wireshark捕获过滤器与显示过滤器流程、三栏界面解剖及追踪流示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="450" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">Wireshark 核心工作流：双层过滤机制、三栏解剖与追踪流</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">先分清“捕获过滤（存不存）”与“显示过滤（看不看）”，再用三栏拆包树和 Follow Stream 还原会话</text>
+
+  <!-- TOP PIPELINE: Capture Filter vs Display Filter -->
+  <rect x="26" y="72" width="868" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="95" class="hd" fill="#0056b3">① 两类过滤器对比：安检闸机（BPF 捕获过滤）vs Excel 筛选（Display 显示过滤）</text>
+
+  <!-- Box 1: NIC -->
+  <rect x="44" y="110" width="128" height="72" rx="9" fill="#1e293b"/>
+  <text x="108" y="135" text-anchor="middle" class="wtxt">网卡 / 镜像口</text>
+  <text x="108" y="153" text-anchor="middle" style="font-size:10.5px;fill:#93c5fd;">libpcap / Npcap</text>
+  <text x="108" y="170" text-anchor="middle" style="font-size:10px;fill:#cbd5e1;">混杂模式全收原始帧</text>
+
+  <!-- Arrow 1 -->
+  <line x1="172" y1="146" x2="202" y2="146" stroke="#d97706" stroke-width="2" marker-end="url(#ao)"/>
+
+  <!-- Box 2: Capture Filter (BPF) -->
+  <rect x="208" y="108" width="206" height="76" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="311" y="128" text-anchor="middle" class="lbl" style="fill:#92400e;">捕获过滤器（BPF 语法）</text>
+  <text x="311" y="147" text-anchor="middle" class="mono" fill="#b45309">host 10.0.0.5 and port 80</text>
+  <text x="311" y="165" text-anchor="middle" class="sm" style="fill:#92400e;">落盘前剪枝：未命中直接丢弃</text>
+  <text x="311" y="179" text-anchor="middle" class="sm" style="fill:#b45309;font-size:10px;">（与 tcpdump 语法完全通用）</text>
+
+  <!-- Arrow 2 -->
+  <line x1="414" y1="146" x2="444" y2="146" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- Box 3: Buffer / pcap -->
+  <rect x="450" y="110" width="132" height="72" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="516" y="135" text-anchor="middle" class="lbl" style="fill:#1e3a8a;">抓包缓存 / .pcap</text>
+  <text x="516" y="154" text-anchor="middle" class="sm" style="fill:#1e40af;">完整原始数据帧</text>
+  <text x="516" y="171" text-anchor="middle" class="sm" style="fill:#475569;font-size:10px;">后续筛选绝不删包</text>
+
+  <!-- Arrow 3 -->
+  <line x1="582" y1="146" x2="612" y2="146" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+
+  <!-- Box 4: Display Filter -->
+  <rect x="618" y="108" width="258" height="76" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="747" y="128" text-anchor="middle" class="lbl" style="fill:#115e59;">显示过滤器（Display Filter）</text>
+  <text x="747" y="147" text-anchor="middle" class="mono" fill="#0f766e">http.request.method == "POST"</text>
+  <text x="747" y="165" text-anchor="middle" class="sm" style="fill:#115e59;">落盘后深挖：按协议字段灵活筛选</text>
+  <text x="747" y="179" text-anchor="middle" class="sm" style="fill:#0f766e;font-size:10px;">（绿底=语法正确 · 红底=语法错误）</text>
+
+  <!-- BOTTOM LEFT: Wireshark 3-Pane Anatomy -->
+  <rect x="26" y="214" width="530" height="218" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="238" class="hd" fill="#0056b3">② 三栏界面解剖：与五层协议模型逐行对应</text>
+
+  <!-- Pane 1: Packet List -->
+  <rect x="44" y="248" width="494" height="44" rx="7" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="58" y="266" class="lbl" style="fill:#1e3a8a;">上栏 · Packet List（数据包列表）</text>
+  <text x="58" y="283" class="mono" fill="#1e40af">#12  0.041s  10.0.0.5 -&gt; 10.0.0.9  HTTP  GET /admin HTTP/1.1</text>
+
+  <!-- Pane 2: Packet Details -->
+  <rect x="44" y="300" width="494" height="70" rx="7" fill="#ffffff" stroke="#0056b3" stroke-width="1.5"/>
+  <text x="58" y="318" class="lbl" style="fill:#0056b3;">中栏 · Packet Details（逐层拆包树 — 封装/解封装实景）</text>
+  <text x="58" y="336" class="mono" fill="#475569">&gt; Frame (物理元信息)  &gt; Ethernet II (L2 MAC)  &gt; IPv4 (L3 IP/TTL)</text>
+  <text x="58" y="354" class="mono" fill="#0f766e">&gt; TCP (L4 Port/Seq/Flags)  &gt; HTTP (L7 Method/Header/Body)</text>
+
+  <!-- Pane 3: Packet Bytes -->
+  <rect x="44" y="378" width="494" height="42" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="58" y="395" class="lbl" style="fill:#334155;">下栏 · Packet Bytes（原始 Hex 与 ASCII — 点中栏自动精确高亮）</text>
+  <text x="58" y="411" class="mono" fill="#475569">0030  47 45 54 20 2f 61 64 6d 69 6e 20 ...   GET /admin ...</text>
+
+  <!-- Arrow from Pane to Follow Stream -->
+  <line x1="556" y1="322" x2="584" y2="322" stroke="#0f766e" stroke-width="2.2" marker-end="url(#at)"/>
+
+  <!-- BOTTOM RIGHT: Follow Stream Panel -->
+  <rect x="590" y="214" width="304" height="218" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="742" y="238" text-anchor="middle" class="hd" fill="#0f766e">③ Follow Stream（追踪流）</text>
+  <text x="742" y="256" text-anchor="middle" class="sm">按五元组重组碎片 TCP 段，还原会话原文</text>
+
+  <!-- Client Red Bubble -->
+  <rect x="608" y="268" width="268" height="48" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="620" y="286" class="mono" fill="#991b1b">红字（Client -&gt; Server 请求）</text>
+  <text x="620" y="305" class="mono" fill="#7f1d1d">POST /login  user=admin&amp;pass=123</text>
+
+  <!-- Server Blue Bubble -->
+  <rect x="608" y="324" width="268" height="48" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="620" y="342" class="mono" fill="#1e40af">蓝字（Server -&gt; Client 响应）</text>
+  <text x="620" y="361" class="mono" fill="#1e3a8a">HTTP/1.1 200 OK  Set-Cookie: ...</text>
+
+  <!-- Bottom Tip -->
+  <rect x="608" y="382" width="268" height="38" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="742" y="398" text-anchor="middle" class="sm" style="fill:#115e59;font-weight:700;">进阶：导入 SSLKEYLOGFILE 解密 TLS</text>
+  <text x="742" y="413" text-anchor="middle" class="sm" style="font-size:10px;">HTTP Stream 自动解压 Gzip · Raw 导出二进制</text>
+</svg>

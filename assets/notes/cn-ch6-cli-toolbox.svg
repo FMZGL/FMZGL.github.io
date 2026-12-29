@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" role="img" aria-label="网络排错与抓包命令行工具分层全景图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.8px; font-weight: 700; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="430" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">网络排错与抓包命令行工具分层全景（自底向上定位卡点）</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">接口连不上别盲目重启：按 L3 连通/路径 → L4 端口/连接 → L7 DNS/HTTP 逐层排查，疑难杂症用 tcpdump 抓包定案</text>
+
+  <!-- LEFT COLUMN: Layered Tools (x=28..672) -->
+  <!-- Row 1: L7 Application -->
+  <rect x="28" y="76" width="112" height="90" rx="10" fill="#0056b3"/>
+  <text x="84" y="114" text-anchor="middle" class="wtxt">L7 应用层</text>
+  <text x="84" y="134" text-anchor="middle" style="font-size:10.5px;fill:#dbeafe;">DNS / HTTP / TLS</text>
+
+  <rect x="150" y="76" width="254" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="166" y="99" class="lbl" style="fill:#1e3a8a;">dig（DNS 深度解析）</text>
+  <text x="166" y="119" class="mono" fill="#0056b3">dig @8.8.8.8 example.com +trace</text>
+  <text x="166" y="139" class="sm">查 A/AAAA/CNAME/TXT/MX 记录</text>
+  <text x="166" y="156" class="sm">排查 DNS 污染与域传送（AXFR）</text>
+
+  <rect x="414" y="76" width="260" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="430" y="99" class="lbl" style="fill:#1e3a8a;">curl（HTTP / TLS 调试神器）</text>
+  <text x="430" y="119" class="mono" fill="#0056b3">curl -v -I https://example.com</text>
+  <text x="430" y="139" class="sm">完整输出 TLS 握手、证书、请求/响应头</text>
+  <text x="430" y="156" class="sm">支持自定义 Header / POST / 走代理联动</text>
+
+  <!-- Row 2: L4 Transport -->
+  <rect x="28" y="178" width="112" height="90" rx="10" fill="#0f766e"/>
+  <text x="84" y="216" text-anchor="middle" class="wtxt">L4 传输层</text>
+  <text x="84" y="236" text-anchor="middle" style="font-size:10.5px;fill:#ccfbf1;">TCP / UDP 端口</text>
+
+  <rect x="150" y="178" width="524" height="90" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="166" y="201" class="lbl" style="fill:#115e59;">ss（现代首选，走内核 Netlink） / netstat（传统兼容）</text>
+  <text x="166" y="222" class="mono" fill="#0f766e">sudo ss -tulnp      # 查所有监听端口与对应进程 PID</text>
+  <text x="166" y="241" class="mono" fill="#0f766e">sudo ss -antp       # 查全部 TCP 状态（盯 ESTABLISHED 异常外联与 TIME_WAIT）</text>
+  <text x="166" y="259" class="sm" style="fill:#115e59;">网安应急第一步：定位反弹 Shell 外联 IP、隐藏后门监听端口与归属进程</text>
+
+  <!-- Row 3: L3 Network -->
+  <rect x="28" y="280" width="112" height="90" rx="10" fill="#d97706"/>
+  <text x="84" y="318" text-anchor="middle" class="wtxt">L3 网络层</text>
+  <text x="84" y="338" text-anchor="middle" style="font-size:10.5px;fill:#fef3c7;">IP / 路由 / ICMP</text>
+
+  <rect x="150" y="280" width="254" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="166" y="303" class="lbl" style="fill:#92400e;">ping（连通性与延迟）</text>
+  <text x="166" y="323" class="mono" fill="#b45309">ping -c 4 223.5.5.5</text>
+  <text x="166" y="343" class="sm" style="fill:#78350f;">测丢包率、RTT 抖动、借 TTL 判 OS</text>
+  <text x="166" y="360" class="sm" style="fill:#92400e;">注：目标禁 ICMP ≠ Web 服务不可用</text>
+
+  <rect x="414" y="280" width="260" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="430" y="303" class="lbl" style="fill:#92400e;">traceroute / tracert（路径追踪）</text>
+  <text x="430" y="323" class="mono" fill="#b45309">traceroute -n 1.1.1.1</text>
+  <text x="430" y="343" class="sm" style="fill:#78350f;">TTL 从 1 递增，定位卡在网关还是骨干网</text>
+  <text x="430" y="360" class="sm" style="fill:#92400e;">* * * 多为中间路由禁回 ICMP 超时包</text>
+
+  <!-- RIGHT VERTICAL PILLAR: tcpdump (Full Stack L2-L7) -->
+  <rect x="692" y="76" width="200" height="294" rx="12" fill="#1e293b" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="706" y="92" width="172" height="30" rx="7" fill="#dc2626"/>
+  <text x="792" y="112" text-anchor="middle" class="wtxt">L2 ~ L7 全层透视</text>
+
+  <text x="792" y="148" text-anchor="middle" style="font-family:Consolas,monospace;font-size:17px;font-weight:700;fill:#ffffff;">tcpdump</text>
+  <text x="792" y="168" text-anchor="middle" style="font-size:11px;fill:#cbd5e1;">Linux 无 GUI 服务器抓包王者</text>
+
+  <rect x="706" y="182" width="172" height="86" rx="8" fill="#0f172a" stroke="#334155"/>
+  <text x="716" y="201" style="font-family:Consolas,monospace;font-size:10.2px;fill:#93c5fd;">tcpdump -i eth0 \</text>
+  <text x="716" y="218" style="font-family:Consolas,monospace;font-size:10.2px;fill:#93c5fd;">  -nn -s 0 -c 5000 \</text>
+  <text x="716" y="235" style="font-family:Consolas,monospace;font-size:10.2px;fill:#fde68a;">  -w out.pcap \</text>
+  <text x="716" y="252" style="font-family:Consolas,monospace;font-size:10.2px;fill:#86efac;">  'tcp port 443'</text>
+
+  <text x="712" y="290" style="font-size:10.8px;fill:#e2e8f0;">• -nn 不解析域名/端口名</text>
+  <text x="712" y="309" style="font-size:10.8px;fill:#e2e8f0;">• -s 0 完整抓取不截断</text>
+  <text x="712" y="328" style="font-size:10.8px;fill:#e2e8f0;">• -c/-W/-C 防打满磁盘</text>
+  <text x="712" y="352" style="font-size:10.8px;fill:#fef08a;font-weight:700;">→ 拖回本地 Wireshark 深挖</text>
+
+  <!-- Bottom Troubleshooting Order Banner -->
+  <rect x="28" y="382" width="864" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460" y="403" text-anchor="middle" class="sm" style="fill:#0f172a;font-weight:700;">标准排查节奏：① ping 测通断  →  ② traceroute 查卡点  →  ③ dig 查域名  →  ④ ss 查本机端口  →  ⑤ curl 测应用  →  ⑥ tcpdump 抓原始字节</text>
+</svg>
