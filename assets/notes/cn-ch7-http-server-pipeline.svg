@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="手写简易HTTP服务器请求解析、路径安全校验与响应拼装流水线图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 10.6px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.3px; font-weight: 700; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="380" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">手写简易 HTTP 服务器：从原始 TCP 字节流到安全 HTTP 响应</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">把第二章 HTTP 报文规范与本章 Socket 编程合二为一，顺手焊死路径穿越与慢速攻击两道防线</text>
+
+  <!-- 5-Stage Pipeline -->
+  <!-- Stage 1 -->
+  <rect x="26" y="78" width="156" height="148" rx="10" fill="#eff6ff" stroke="#0056b3" stroke-width="1.6"/>
+  <rect x="26" y="78" width="156" height="28" rx="9" fill="#0056b3"/>
+  <text x="104" y="97" text-anchor="middle" class="wtxt">1 · 按边界收包</text>
+  <text x="104" y="124" text-anchor="middle" class="lbl" style="fill:#1e3a8a;">循环 recv() 解拆包</text>
+  <text x="104" y="144" text-anchor="middle" class="mono" fill="#0056b3">读到 \r\n\r\n 为止</text>
+  <text x="104" y="166" text-anchor="middle" class="sm">限制最大 Header 长度</text>
+  <text x="104" y="183" text-anchor="middle" class="sm">设置 Socket 超时时间</text>
+  <text x="104" y="210" text-anchor="middle" class="sm" style="fill:#dc2626;font-weight:700;">防 Slowloris / OOM</text>
+
+  <line x1="182" y1="152" x2="200" y2="152" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- Stage 2 -->
+  <rect x="204" y="78" width="156" height="148" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <rect x="204" y="78" width="156" height="28" rx="9" fill="#0f766e"/>
+  <text x="282" y="97" text-anchor="middle" class="wtxt">2 · 解析报文头</text>
+  <text x="282" y="124" text-anchor="middle" class="lbl" style="fill:#115e59;">拆请求行 &amp; Header</text>
+  <text x="282" y="144" text-anchor="middle" class="mono" fill="#0f766e">GET /index.html</text>
+  <text x="282" y="166" text-anchor="middle" class="sm">提取 Method / Path</text>
+  <text x="282" y="183" text-anchor="middle" class="sm">解析 Content-Length</text>
+  <text x="282" y="210" text-anchor="middle" class="sm" style="fill:#0f766e;font-weight:700;">异常格式回 400</text>
+
+  <line x1="360" y1="152" x2="378" y2="152" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- Stage 3: Security Gate -->
+  <rect x="382" y="78" width="156" height="148" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="382" y="78" width="156" height="28" rx="9" fill="#dc2626"/>
+  <text x="460" y="97" text-anchor="middle" class="wtxt">3 · 安全路径校验</text>
+  <text x="460" y="124" text-anchor="middle" class="lbl" style="fill:#991b1b;">封堵目录穿越！</text>
+  <text x="460" y="144" text-anchor="middle" class="mono" fill="#dc2626">../../etc/passwd</text>
+  <text x="460" y="166" text-anchor="middle" class="sm" style="fill:#7f1d1d;">URL 解码 + realpath()</text>
+  <text x="460" y="183" text-anchor="middle" class="sm" style="fill:#7f1d1d;">强制前缀落入 WWW_ROOT</text>
+  <text x="460" y="210" text-anchor="middle" class="sm" style="fill:#dc2626;font-weight:700;">越界直接回 403</text>
+
+  <line x1="538" y1="152" x2="556" y2="152" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- Stage 4 -->
+  <rect x="560" y="78" width="156" height="148" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="560" y="78" width="156" height="28" rx="9" fill="#d97706"/>
+  <text x="638" y="97" text-anchor="middle" class="wtxt">4 · 路由与取内容</text>
+  <text x="638" y="124" text-anchor="middle" class="lbl" style="fill:#92400e;">静态文件 / API</text>
+  <text x="638" y="144" text-anchor="middle" class="mono" fill="#b45309">/health -&gt; JSON</text>
+  <text x="638" y="166" text-anchor="middle" class="sm">读取磁盘静态文件</text>
+  <text x="638" y="183" text-anchor="middle" class="sm">识别 MIME Content-Type</text>
+  <text x="638" y="210" text-anchor="middle" class="sm" style="fill:#b45309;font-weight:700;">文件不存在回 404</text>
+
+  <line x1="716" y1="152" x2="734" y2="152" stroke="#0056b3" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- Stage 5 -->
+  <rect x="738" y="78" width="156" height="148" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="738" y="78" width="156" height="28" rx="9" fill="#2563eb"/>
+  <text x="816" y="97" text-anchor="middle" class="wtxt">5 · 拼装响应发回</text>
+  <text x="816" y="124" text-anchor="middle" class="lbl" style="fill:#1e3a8a;">严格遵守 RFC 格式</text>
+  <text x="816" y="144" text-anchor="middle" class="mono" fill="#1d4ed8">HTTP/1.1 200 OK</text>
+  <text x="816" y="166" text-anchor="middle" class="sm">写准 Content-Length</text>
+  <text x="816" y="183" text-anchor="middle" class="sm">空行 \r\n\r\n + Body</text>
+  <text x="816" y="210" text-anchor="middle" class="sm" style="fill:#1d4ed8;font-weight:700;">sendall() 写回并关闭</text>
+
+  <!-- Bottom Security Insight Card -->
+  <rect x="26" y="246" width="868" height="114" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="272" class="hd" fill="#0f172a">从手写服务器看透三大经典 Web 底层漏洞（无缝衔接下一篇「漏洞挖掘」）</text>
+
+  <rect x="44" y="286" width="264" height="58" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="58" y="306" class="lbl" style="fill:#991b1b;">① 路径穿越（Path Traversal）</text>
+  <text x="58" y="324" class="sm" style="fill:#7f1d1d;">直接拼接路径而不做 realpath 校验</text>
+  <text x="58" y="338" class="sm" style="fill:#991b1b;">→ 攻击者读取服务器任意敏感文件</text>
+
+  <rect x="328" y="286" width="264" height="58" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="342" y="306" class="lbl" style="fill:#92400e;">② HTTP 请求走私（Smuggling）</text>
+  <text x="342" y="324" class="sm" style="fill:#78350f;">前后端对 CL / TE 边界解析不一致</text>
+  <text x="342" y="338" class="sm" style="fill:#b45309;">→ 绕过 WAF 鉴权、劫持他人请求</text>
+
+  <rect x="612" y="286" width="264" height="58" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="626" y="306" class="lbl" style="fill:#1e3a8a;">③ 慢速拒绝服务（Slowloris）</text>
+  <text x="626" y="324" class="sm" style="fill:#1e40af;">不设读超时且用 BIO 一连接一线程</text>
+  <text x="626" y="338" class="sm" style="fill:#0056b3;">→ 极低带宽就能把服务端线程池拖死</text>
+</svg>

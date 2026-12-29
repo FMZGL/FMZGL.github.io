@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="920" height="470" role="img" aria-label="TCP Socket全生命周期与内核半连接及全连接队列示意图">
+  <defs>
+    <style>
+      .title { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12.5px; fill: #64748b; }
+      .hd { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .lbl { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .sm { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 10.8px; fill: #475569; }
+      .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; }
+      .wtxt { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; font-size: 12px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056b3"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="470" rx="14" fill="#ffffff"/>
+  <text x="460" y="34" text-anchor="middle" class="title">TCP Socket 通信全生命周期与内核双队列机制</text>
+  <text x="460" y="55" text-anchor="middle" class="sub">左侧服务端用 listen_fd 迎宾、accept() 产出 conn_fd 接客；三次握手由内核在两个队列间自动完成</text>
+
+  <!-- LEFT COLUMN: SERVER -->
+  <rect x="26" y="72" width="236" height="328" rx="12" fill="#f8fafc" stroke="#0056b3" stroke-width="1.5"/>
+  <rect x="26" y="72" width="236" height="30" rx="10" fill="#0056b3"/>
+  <text x="144" y="92" text-anchor="middle" class="wtxt">服务端（Server）</text>
+
+  <!-- Server Steps -->
+  <rect x="44" y="112" width="200" height="34" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="144" y="128" text-anchor="middle" class="mono" fill="#1e3a8a">socket() + SO_REUSEADDR</text>
+  <text x="144" y="142" text-anchor="middle" class="sm" style="font-size:9.8px;">创建 listen_fd，避开 TIME_WAIT 报错</text>
+
+  <line x1="144" y1="146" x2="144" y2="156" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <rect x="44" y="158" width="200" height="30" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="144" y="177" text-anchor="middle" class="mono" fill="#1e3a8a">bind("0.0.0.0", 8080)</text>
+
+  <line x1="144" y1="188" x2="144" y2="198" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <rect x="44" y="200" width="200" height="34" rx="7" fill="#dbeafe" stroke="#0056b3" stroke-width="1.5"/>
+  <text x="144" y="216" text-anchor="middle" class="mono" fill="#0056b3">listen(backlog)</text>
+  <text x="144" y="230" text-anchor="middle" class="sm" style="font-size:9.8px;">进入 LISTEN，开启内核双队列</text>
+
+  <line x1="144" y1="234" x2="144" y2="246" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <rect x="44" y="248" width="200" height="38" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="144" y="265" text-anchor="middle" class="mono" fill="#92400e">conn_fd = accept()</text>
+  <text x="144" y="280" text-anchor="middle" class="sm" style="fill:#b45309;font-size:9.8px;">从全连接队列摘取，返回新 conn_fd</text>
+
+  <line x1="144" y1="286" x2="144" y2="298" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <rect x="44" y="300" width="200" height="38" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="144" y="317" text-anchor="middle" class="mono" fill="#115e59">recv() / send() 循环</text>
+  <text x="144" y="332" text-anchor="middle" class="sm" style="font-size:9.8px;">读写内核收发缓冲区（字节流）</text>
+
+  <line x1="144" y1="338" x2="144" y2="350" stroke="#0056b3" stroke-width="1.6" marker-end="url(#ab)"/>
+
+  <rect x="44" y="352" width="200" height="34" rx="7" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="144" y="373" text-anchor="middle" class="mono" fill="#334155">close(conn_fd)</text>
+
+  <!-- CENTER: KERNEL QUEUES & TCP SIGNALS -->
+  <rect x="284" y="72" width="352" height="328" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="460" y="96" text-anchor="middle" class="hd" fill="#0f172a">操作系统内核（TCP/IP 协议栈）</text>
+
+  <!-- Kernel Queue 1: SYN Queue -->
+  <rect x="304" y="114" width="312" height="60" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="460" y="134" text-anchor="middle" class="lbl" style="fill:#991b1b;">① 半连接队列（SYN Queue）</text>
+  <text x="460" y="151" text-anchor="middle" class="sm" style="fill:#7f1d1d;">收到 SYN → 放进此队列（SYN_RECV），回复 SYN+ACK</text>
+  <text x="460" y="166" text-anchor="middle" class="sm" style="fill:#dc2626;font-weight:700;font-size:10px;">网安靶点：SYN Flood 攻击专门把此队列塞爆！</text>
+
+  <!-- Arrow between queues -->
+  <line x1="460" y1="174" x2="460" y2="200" stroke="#d97706" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="470" y="191" class="sm" style="fill:#b45309;font-weight:700;">收到第 3 次 ACK</text>
+
+  <!-- Kernel Queue 2: Accept Queue -->
+  <rect x="304" y="204" width="312" height="58" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="460" y="224" text-anchor="middle" class="lbl" style="fill:#92400e;">② 全连接队列（Accept Queue）</text>
+  <text x="460" y="241" text-anchor="middle" class="sm" style="fill:#78350f;">三次握手完成（ESTABLISHED），静候 accept() 领走</text>
+  <text x="460" y="256" text-anchor="middle" class="sm" style="fill:#b45309;font-size:10px;">队列大小受 min(backlog, somaxconn) 限制</text>
+
+  <!-- Arrow from Accept Queue to Server accept() -->
+  <path d="M 304 240 L 250 264" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#ao)"/>
+
+  <!-- Data Exchange Arrows -->
+  <rect x="304" y="284" width="312" height="54" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.4"/>
+  <text x="460" y="304" text-anchor="middle" class="lbl" style="fill:#115e59;">内核 Send / Recv 缓冲区（全双工字节流）</text>
+  <line x1="600" y1="318" x2="320" y2="318" stroke="#0f766e" stroke-width="2" marker-end="url(#at)"/>
+  <text x="460" y="331" text-anchor="middle" class="sm" style="fill:#0f766e;">双向连续字节流（无天然边界，应用层需解粘包）</text>
+
+  <!-- Four-way wave box -->
+  <rect x="304" y="350" width="312" height="36" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="460" y="372" text-anchor="middle" class="lbl" style="fill:#334155;">四次挥手（FIN / ACK）释放连接资源</text>
+
+  <!-- RIGHT COLUMN: CLIENT -->
+  <rect x="658" y="72" width="236" height="328" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="658" y="72" width="236" height="30" rx="10" fill="#0f766e"/>
+  <text x="776" y="92" text-anchor="middle" class="wtxt">客户端（Client）</text>
+
+  <rect x="676" y="112" width="200" height="34" rx="7" fill="#f0fdfa" stroke="#0f766e"/>
+  <text x="776" y="128" text-anchor="middle" class="mono" style="font-size:10px;" fill="#115e59">socket(AF_INET, SOCK_STREAM)</text>
+  <text x="776" y="142" text-anchor="middle" class="sm" style="font-size:9.8px;">内核自动分配随机临时端口</text>
+
+  <line x1="776" y1="146" x2="776" y2="174" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+
+  <rect x="676" y="178" width="200" height="44" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="776" y="197" text-anchor="middle" class="mono" fill="#115e59">connect(server_ip, 8080)</text>
+  <text x="776" y="213" text-anchor="middle" class="sm" style="fill:#0f766e;font-size:10px;">主动发起三次握手（SYN）</text>
+
+  <!-- Arrow from Client connect() to Kernel SYN Queue -->
+  <path d="M 676 196 L 622 148" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="646" y="160" text-anchor="middle" class="mono" fill="#dc2626">SYN</text>
+
+  <line x1="776" y1="222" x2="776" y2="296" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+
+  <rect x="676" y="300" width="200" height="38" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="776" y="317" text-anchor="middle" class="mono" fill="#115e59">send() / recv() 循环</text>
+  <text x="776" y="332" text-anchor="middle" class="sm" style="font-size:9.8px;">发送请求并读取服务端响应</text>
+
+  <line x1="776" y1="338" x2="776" y2="350" stroke="#0f766e" stroke-width="1.6" marker-end="url(#at)"/>
+
+  <rect x="676" y="352" width="200" height="34" rx="7" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="776" y="373" text-anchor="middle" class="mono" fill="#334155">close(sock_fd)</text>
+
+  <!-- Bottom Golden Rule Banner -->
+  <rect x="26" y="414" width="868" height="40" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="460" y="431" text-anchor="middle" class="lbl" style="fill:#0056b3;">核心铁律：listen_fd 只迎宾不聊天，accept() 产出的每个 conn_fd 才是独立数据通道</text>
+  <text x="460" y="447" text-anchor="middle" class="sm">UDP（SOCK_DGRAM）无握手、无队列，直接用 sendto() / recvfrom() 面向报文收发，天然无粘包但不可靠</text>
+</svg>
